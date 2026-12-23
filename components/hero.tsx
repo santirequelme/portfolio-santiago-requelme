@@ -39,10 +39,6 @@ export function Hero() {
         }
         gsap.to(textRef.current, { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger })
         gsap.to(imageRef.current, { yPercent: 12, ease: "none", scrollTrigger })
-
-        // Type metric guides draw in under the headline.
-        gsap.from(".hero-guide", { scaleX: 0, duration: 1.4, ease: "power3.inOut", stagger: 0.15, delay: 0.4 })
-        gsap.from(".hero-guide-label", { opacity: 0, duration: 0.6, stagger: 0.15, delay: 1.2 })
       })
 
       // Portrait card tilts towards the cursor; the annotation layer drifts the
@@ -117,34 +113,21 @@ export function Hero() {
     "enter-focus"
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center px-4 pt-20 md:pt-32 pb-16">
-      <div className="mx-auto max-w-7xl w-full flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
+    <section ref={sectionRef} className="relative flex items-center justify-center px-4 pt-24 md:pt-36 pb-10">
+      <div className="mx-auto max-w-7xl w-full flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
         {/* Left side: Text content */}
         <div ref={textRef} className="flex-1 lg:w-[70%] text-center lg:text-left z-10">
-          <p className={`${enter} font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-8`}>
-            <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] bg-primary align-middle" aria-hidden="true" />
-            {t("hero.status")}
+          <p className={`${enter} mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base lg:justify-start`}>
+            <span className="font-medium text-foreground">Santiago Requelme</span>
+            <span className="inline-flex items-center gap-2 text-muted-foreground">
+              <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+              {t("hero.status")}
+            </span>
           </p>
 
-          {/* Heading + Subtitle inside h1 - same display size, contrasted by color.
-              Cap-height and baseline guides sit behind the first line. */}
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 hidden md:block text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
-            >
-              {[
-                { top: "0.2em", label: "cap" },
-                { top: "0.9em", label: "base" },
-              ].map((g) => (
-                <span key={g.label} className="absolute -left-4 -right-4 flex items-center" style={{ top: g.top }}>
-                  <span className="hero-guide h-px flex-1 origin-left bg-[repeating-linear-gradient(90deg,var(--primary)_0_3px,transparent_3px_6px)] opacity-40" />
-                  <span className="hero-guide-label ml-2 font-mono text-[10px] uppercase tracking-widest text-primary/70">{g.label}</span>
-                </span>
-              ))}
-            </div>
+          {/* One sentence across two lines, told apart by colour. */}
           <h1
-            className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-10`}
+            className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8`}
           >
             <span className={`${enter} delay-100 block`}>{t("hero.title")}</span>
             <span className={`${enter} block delay-300`}>
@@ -152,14 +135,13 @@ export function Hero() {
               <motion.span
                 key={t("hero.subtitle")}
                 {...focusSwap}
-                className="text-gradient mx-auto block w-fit pb-1 lg:mx-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2"
+                className="text-gradient mx-auto block w-fit pb-1 lg:mx-0"
               >
                 {t("hero.subtitle")}
               </motion.span>
             </AnimatePresence>
             </span>
           </h1>
-          </div>
 
           {/* Description with language animation */}
           <div className={`${enter} delay-500`}>
@@ -169,21 +151,26 @@ export function Hero() {
                 {...focusSwap}
                 className="text-lg sm:text-xl text-muted-foreground dark:text-foreground/85 leading-relaxed text-pretty mb-10 max-w-xl lg:mx-0 mx-auto"
               >
-                {t("hero.description")}
+                <span className="font-medium text-foreground">{t("hero.role")}</span> {t("hero.description")}
               </motion.p>
             </AnimatePresence>
           </div>
 
-          {/* Proof up front: the three results recruiters ask about first. */}
+          {/* Proof up front: the three results recruiters ask about first, each with where it happened. */}
           <dl className={`${enter} delay-[600ms] mb-10 grid max-w-xl grid-cols-3 gap-4 lg:mx-0 mx-auto text-left`}>
             {[1, 2, 3].map((n) => (
-              <div key={n} className="border-l border-border pl-3">
-                <dt className="sr-only">{t(`hero.metric${n}.label`)}</dt>
+              <div key={n} className="flex flex-col border-l border-border pl-3">
+                <dt className="sr-only">
+                  {t(`hero.metric${n}.label`)}, {t(`hero.metric${n}.source`)}
+                </dt>
                 <dd className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                   {t(`hero.metric${n}.value`)}
                 </dd>
                 <dd aria-hidden="true" className="mt-1 text-xs sm:text-sm leading-snug text-muted-foreground">
                   {t(`hero.metric${n}.label`)}
+                </dd>
+                <dd aria-hidden="true" className="mt-auto pt-1 text-xs font-medium text-foreground sm:text-sm">
+                  {t(`hero.metric${n}.source`)}
                 </dd>
               </div>
             ))}
@@ -207,20 +194,13 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right side: profile photo presented as a design-tool frame */}
+        {/* Right side: portrait with focus corners and its measured width */}
         <div
-          className={`${enter} delay-200 lg:w-[30%] w-full max-w-sm pr-8 pb-10`}
+          className={`${enter} delay-200 w-full max-w-[13rem] pb-8 lg:w-[30%] lg:max-w-sm`}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
           <div ref={imageRef} className="relative">
-            <p className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              <span>
-                <span className="text-primary">#</span> Frame 01 - Portrait
-              </span>
-              <span>1:1</span>
-            </p>
-
             <div ref={stageRef} className="relative">
             <div
               ref={cardRef}
@@ -261,7 +241,6 @@ export function Hero() {
             <div ref={marksRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
               <CornerMarks offset={10} />
               <Dimension axis="x" offset={26} />
-              <Dimension axis="y" offset={26} />
             </div>
             </div>
           </div>

@@ -1,65 +1,19 @@
 "use client"
 
 import { useRef } from "react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
-import { ROLES } from "@/lib/cv"
-import { ArrowBadge } from "./motion/arrow-badge"
 import { Magnetic } from "./motion/magnetic"
 import { EmailButton } from "./email-button"
 import { SectionMarker } from "./tech/annotations"
 import { Ecosystem } from "./tech/ecosystem"
 import { FocusText, Reveal } from "./motion/reveal"
-import { focusSwap } from "@/lib/motion"
 
-// Where the About claims come from: company and dates are read from the CV data.
-const PROOF = [
-  { role: "wellbeinn", href: "/work/wellbeinn-mate-app", link: "about.linkCase" },
-  { role: "riu", href: "/cv#role-riu", link: "about.linkCv" },
-  { role: "jobbex", href: "/cv#role-jobbex", link: "about.linkCv" },
-]
+const STRENGTHS = [1, 2, 3, 4, 5, 6]
 
-// ─── Sub-components at module level - never recreated on parent render ─────────
-
-function ProofRow({ role, href, link }: (typeof PROOF)[number]) {
-  const { t, language } = useLanguage()
-  const job = ROLES.find((r) => r.id === role)
-  if (!job) return null
-
-  return (
-    <Link
-      href={href}
-      className="hover-host block rounded-control py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-8"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={language}
-          {...focusSwap}
-          className="grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-3 md:grid-cols-[13rem_1fr_auto] md:gap-x-10"
-        >
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            <span className="block font-medium text-foreground">{job.company}</span>
-            {job.period[language]}
-          </p>
-          <div className="col-span-2 row-start-2 max-w-2xl md:col-span-1 md:row-start-auto">
-            <h3 className="text-xl font-semibold text-foreground md:text-2xl">
-              <span className="hover-line">{t(`about.${role}.title`)}</span>
-            </h3>
-            <p className="mt-2 text-pretty leading-relaxed text-muted-foreground md:text-lg">{t(`about.${role}.content`)}</p>
-          </div>
-          <span className="flex items-center gap-3 text-sm text-muted-foreground">
-            {t(link)}
-            <ArrowBadge />
-          </span>
-        </motion.div>
-      </AnimatePresence>
-    </Link>
-  )
-}
-
-function AboutMe({ marker, title, intro, path }: { marker: string; title: string; intro: string; path: string }) {
+function AboutMe() {
+  const { t } = useLanguage()
+  const intro = t("about.intro")
   const introRef = useRef<HTMLParagraphElement>(null)
 
   // Intro words light up one by one as the paragraph scrolls through the
@@ -91,9 +45,9 @@ function AboutMe({ marker, title, intro, path }: { marker: string; title: string
 
   return (
     <div id="about" className="scroll-mt-28 space-y-12">
-      <SectionMarker index="03" label={marker} />
+      <SectionMarker index="03" label={t("nav.about")} />
       <div>
-        <FocusText text={title} className="font-display text-4xl md:text-5xl font-bold mb-6" />
+        <FocusText text={t("about.title")} className="font-display text-4xl md:text-5xl font-bold mb-6" />
         <p ref={introRef} className="max-w-3xl text-xl leading-relaxed text-foreground md:text-2xl">
           {intro.split(" ").map((word, i) => (
             <span key={`${word}-${i}`} className="intro-word">
@@ -102,17 +56,23 @@ function AboutMe({ marker, title, intro, path }: { marker: string; title: string
           ))}
         </p>
         <Reveal as="p" className="mt-5 max-w-2xl text-pretty leading-relaxed text-muted-foreground md:text-lg">
-          {path}
+          {t("about.path")}
         </Reveal>
       </div>
 
-      <ul className="divide-y divide-border border-y border-border">
-        {PROOF.map((row) => (
-          <Reveal key={row.role} as="li" variant="plate">
-            <ProofRow {...row} />
-          </Reveal>
-        ))}
-      </ul>
+      <div>
+        <Reveal as="h3" className="mb-8 font-sans text-base font-medium text-foreground">
+          {t("about.strengths")}
+        </Reveal>
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
+          {STRENGTHS.map((n, i) => (
+            <Reveal key={n} as="li" index={i % 3} className="border-t border-border pt-5">
+              <h4 className="text-xl font-semibold text-foreground md:text-2xl">{t(`about.s${n}.title`)}</h4>
+              <p className="mt-3 text-pretty leading-relaxed text-muted-foreground">{t(`about.s${n}.content`)}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }
@@ -136,12 +96,7 @@ export function ContentSections() {
     <section className="relative overflow-x-clip py-24 px-4">
       <div className="mx-auto max-w-6xl space-y-32">
         <Ecosystem />
-        <AboutMe
-          marker={t("nav.about")}
-          title={t("about.title")}
-          intro={t("about.intro")}
-          path={t("about.path")}
-        />
+        <AboutMe />
         <CTAButton label={t("about.workWithMe")} />
       </div>
     </section>
