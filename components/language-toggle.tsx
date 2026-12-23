@@ -24,7 +24,7 @@ export function LanguageToggle() {
       <button
         onClick={() => setLanguage("en")}
         className={`relative z-10 px-2.5 py-1 font-mono text-[11px] font-medium transition-colors duration-300 ${
-          language === "en" ? "text-primary" : "text-muted-foreground"
+          language === "en" ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
         aria-label="Switch to English"
       >
@@ -34,7 +34,7 @@ export function LanguageToggle() {
       <button
         onClick={() => setLanguage("es")}
         className={`relative z-10 px-2.5 py-1 font-mono text-[11px] font-medium transition-colors duration-300 ${
-          language === "es" ? "text-primary" : "text-muted-foreground"
+          language === "es" ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
         aria-label="Cambiar a Español"
       >

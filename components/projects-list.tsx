@@ -4,8 +4,9 @@ import { useRef, useState } from "react"
 import Image from "next/image"
 import { useLanguage } from "@/contexts/language-context"
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { SectionMarker, SelectionOverlay } from "./tech/annotations"
+import { ArrowBadge } from "./motion/arrow-badge"
 import { FocusText, Reveal } from "./motion/reveal"
 import { buttonClass } from "@/lib/ui"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
@@ -167,7 +168,7 @@ export function ProjectsList() {
                 href={project.url}
                 target={isInternal ? undefined : "_blank"}
                 rel={isInternal ? undefined : "noopener noreferrer"}
-                className="project-link group relative flex h-full flex-col rounded-card border border-border bg-card/90 p-1.5 transition-[transform,border-color,box-shadow,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-transparent hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="project-link hover-host relative flex h-full flex-col rounded-card border border-border bg-card/90 p-1.5 transition-[box-shadow,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 <SelectionOverlay />
 
@@ -181,7 +182,7 @@ export function ProjectsList() {
                       fill
                       loading={index < 3 ? "eager" : "lazy"}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                      className="hover-media object-cover"
                     />
                   </div>
                   </Reveal>
@@ -191,17 +192,12 @@ export function ProjectsList() {
                 <div className="flex flex-grow flex-col px-4 pb-4 pt-5">
                   <Reveal index={(index % 3) + 1} className="flex items-start justify-between gap-4">
                     <h3 className="flex-1 text-lg font-semibold leading-snug text-foreground">
-                      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[length:100%_1.5px]">
+                      <span className="hover-line">
                         {project.title}
                       </span>
                     </h3>
 
-                    <span className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-control border border-border text-foreground/80 transition-colors duration-500 group-hover:border-primary group-hover:text-primary-foreground">
-                      <span className="absolute inset-0 scale-0 bg-[image:var(--gradient-action)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100" />
-                      {/* The arrow leaves through the corner while the next one arrives */}
-                      <ArrowUpRight aria-hidden="true" className="absolute h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6" />
-                      <ArrowUpRight aria-hidden="true" className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
-                    </span>
+                    <ArrowBadge />
                   </Reveal>
 
                   <Reveal as="p" index={(index % 3) + 2} className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">

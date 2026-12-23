@@ -170,13 +170,13 @@ export function Ecosystem() {
               {active.seen && (
                 <Link
                   href={active.seen.href}
-                  className="group mt-3 inline-flex items-center gap-1 rounded text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mt-5"
+                  className="hover-host mt-3 inline-flex items-center gap-1 rounded text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mt-5"
                 >
                   <span className="sr-only">{t("stack.seenIn")} </span>
-                  {active.seen.label[language]}
+                  <span className="hover-line">{active.seen.label[language]}</span>
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="btn-fly h-4 w-4"
                   />
                 </Link>
               )}

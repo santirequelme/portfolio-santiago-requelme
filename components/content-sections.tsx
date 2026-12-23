@@ -22,9 +22,9 @@ interface StoryCardProps {
 
 function StoryCard({ title, content }: StoryCardProps) {
   return (
-    <article className="story-card relative rounded-card bg-card/60 border border-border overflow-hidden group transition-colors duration-300 hover:border-primary/30">
+    <article className="story-card relative rounded-card bg-card/60 border border-border overflow-hidden">
       {/* Progress rail - grows with scroll, highlighted on hover */}
-      <div className="story-rail absolute left-0 top-0 bottom-0 w-[2px] origin-top bg-[linear-gradient(var(--brand-1),var(--brand-2),var(--brand-3))] opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="story-rail absolute left-0 top-0 bottom-0 w-[2px] origin-top bg-[linear-gradient(var(--brand-1),var(--brand-2),var(--brand-3))]" />
 
       <div className="px-6 md:px-8 py-8">
         <AnimatePresence mode="wait" initial={false}>

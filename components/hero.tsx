@@ -192,15 +192,15 @@ export function Hero() {
           {/* Actions: primary + secondary */}
           <div className={`${enter} delay-700 flex flex-wrap items-center justify-center gap-3 lg:justify-start`}>
             <Magnetic strength={0.2}>
-              <Link href="#projectList" onClick={handleScrollToProjects} className={buttonClass("primary", "lg", "group")}>
+              <Link href="#projectList" onClick={handleScrollToProjects} className={buttonClass("primary", "lg")}>
                 {t("hero.viewProjects")}
-                <ArrowDown data-fly="down" className="btn-fly h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+                <ArrowDown data-fly="down" className="btn-fly h-4 w-4" aria-hidden="true" />
               </Link>
             </Magnetic>
-            <Link href="/cv" className={buttonClass("secondary", "lg", "group")}>
+            <Link href="/cv" className={buttonClass("secondary", "lg")}>
               {t("hero.viewCv")}
               <ArrowUpRight
-                className="btn-fly h-4 w-4 text-muted-foreground transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="btn-fly h-4 w-4 text-muted-foreground"
                 aria-hidden="true"
               />
             </Link>

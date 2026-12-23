@@ -36,7 +36,7 @@ function LogoButton() {
       href="/"
       onClick={handleClick}
       aria-label={isHome ? t("header.backToTop") : t("header.home")}
-      className="flex items-center gap-2 group flex-shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="hover-corners flex items-center gap-2 flex-shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <div className="relative">
         {/* Ripple rings - shockwave on click */}
@@ -55,7 +55,7 @@ function LogoButton() {
           initial={false}
           animate={{ rotate: rotation }}
           transition={{ duration: 0.8, ease: EASE_FOCUS }}
-          className="relative flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-shadow duration-150 cursor-pointer"
+          className="relative flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 cursor-pointer"
         >
           <span className="text-sm font-bold text-background select-none">SR</span>
         </motion.div>
@@ -142,7 +142,7 @@ export function Header() {
             <NavItems navItems={navItems} />
 
             {/* Actions: Theme, Language, Social, CTA */}
-            <div className="flex items-center gap-3 flex-shrink-0">
+            <div className="flex items-center gap-1 flex-shrink-0">
               <ThemeToggle />
 
               {/* Social Icons */}
@@ -150,7 +150,7 @@ export function Header() {
                 href="https://www.linkedin.com/in/santiago-requelme/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                className="hover-icon"
                 aria-label="LinkedIn Profile"
               >
                 <svg
@@ -174,7 +174,7 @@ export function Header() {
                 href="https://github.com/santirequelme/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                className="hover-icon"
                 aria-label="GitHub Profile"
               >
                 <svg
@@ -193,7 +193,9 @@ export function Header() {
                 </svg>
               </Link>
 
-              <LanguageToggle />
+              <span className="ml-1 mr-2">
+                <LanguageToggle />
+              </span>
 
               {/* Hire CTA Button */}
               <EmailButton size="sm">{t("header.hireMe")}</EmailButton>
@@ -213,7 +215,7 @@ export function Header() {
               whileTap={{ scale: 0.92 }}
               transition={{ duration: 0.2 }}
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-all duration-300 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 cursor-pointer"
             >
               <motion.span
                 className="text-sm font-bold text-background"
@@ -291,7 +293,7 @@ export function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <motion.div
-                    className="flex h-10 w-10 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-all duration-300"
+                    className="flex h-10 w-10 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10"
                   >
                     <span className="text-lg font-bold text-background">SR</span>
                   </motion.div>

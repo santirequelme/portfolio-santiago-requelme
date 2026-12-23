@@ -400,6 +400,7 @@ html {
   --focus-blur: 10px;
   --focus-rise: 20px;
   --exit-blur: 3px;
+  --hover: 360ms;
 }
 
 /* Lighter on phones: less blur to paint, shorter waits, no blur on the way out. */
@@ -579,6 +580,186 @@ body:has(.eco-field:hover) :is(.tech-coord, .tech-cross-x, .tech-cross-y) {
   );
 }
 
+/* ─── Hover language ────────────────────────────────────────────────────────
+   Four rules, all built from focus and light. Only clickable things react.
+     text links  .hover-line      a line draws in from the left, leaves right
+     icons       .hover-icon      focus corners close in
+     buttons     .btn             a light follows the pointer
+     cards       .hover-host      corners, line and arrow together
+   .hover-host also drives a .hover-line or .btn-fly inside a link. */
+.hover-line {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 100% 100% / 0% 1.5px no-repeat;
+  transition:
+    background-size 450ms var(--motion-ease),
+    color var(--hover) ease;
+}
+@layer components {
+  .hover-icon {
+    position: relative;
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: color var(--hover) ease;
+  }
+  .hover-corners {
+    position: relative;
+  }
+}
+.hover-icon:focus-visible {
+  outline: 2px solid var(--ring);
+}
+
+/* Corners share one drawing: a border seen only through its four corners. */
+.hover-icon::after,
+.hover-corners::after,
+.card-focus::before {
+  --size: 7px;
+  --corner: linear-gradient(#000 0 0) border-box no-repeat;
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  border: 1.5px solid var(--primary);
+  mask:
+    var(--corner) 0 0 / var(--size) var(--size),
+    var(--corner) 100% 0 / var(--size) var(--size),
+    var(--corner) 0 100% / var(--size) var(--size),
+    var(--corner) 100% 100% / var(--size) var(--size);
+  opacity: 0;
+  transition:
+    inset var(--hover) var(--motion-ease),
+    opacity var(--hover) var(--motion-ease);
+}
+.hover-corners::after {
+  inset: -9px;
+}
+
+.card-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.card-focus::before {
+  --size: 16px;
+  inset: -16px;
+  border-width: 2px;
+}
+.card-focus-size {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate(-50%, 50%);
+  transition:
+    opacity var(--hover) var(--motion-ease),
+    filter var(--hover) var(--motion-ease);
+}
+
+.hover-media {
+  transition: scale 700ms var(--motion-ease);
+}
+
+.arrow-badge {
+  position: relative;
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--foreground);
+  transition:
+    color var(--hover) ease,
+    border-color var(--hover) ease;
+}
+.arrow-badge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--gradient-action);
+  opacity: 0;
+  transition: opacity var(--hover) ease;
+}
+.arrow-badge > svg {
+  position: absolute;
+  transition: translate 450ms var(--motion-ease);
+}
+.arrow-badge > :last-child {
+  translate: -1.5rem 1.5rem;
+}
+
+/* Keyboard focus gets the same response as the pointer. */
+.hover-line:focus-visible,
+.hover-host:focus-visible .hover-line {
+  background-size: 100% 1.5px;
+  background-position: 0 100%;
+}
+.hover-host:focus-visible .card-focus::before {
+  inset: -6px;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .hover-line:hover,
+  .hover-host:hover .hover-line {
+    background-size: 100% 1.5px;
+    background-position: 0 100%;
+  }
+  .hover-icon:hover {
+    color: var(--foreground);
+  }
+  .hover-icon:hover::after {
+    inset: 1px;
+    opacity: 1;
+  }
+  .hover-corners:hover::after {
+    inset: -4px;
+    opacity: 1;
+  }
+  .hover-host:hover .card-focus::before {
+    inset: -6px;
+    opacity: 1;
+  }
+  .hover-host:hover .card-focus-size {
+    opacity: 1;
+    filter: none;
+  }
+  .hover-host:hover .hover-media {
+    scale: 1.035;
+  }
+  .hover-host:hover .arrow-badge {
+    color: var(--primary-foreground);
+    border-color: transparent;
+  }
+  .hover-host:hover .arrow-badge::before {
+    opacity: 1;
+  }
+  .hover-host:hover .arrow-badge > :first-of-type {
+    translate: 1.5rem -1.5rem;
+  }
+  .hover-host:hover .arrow-badge > :last-child {
+    translate: 0 0;
+  }
+  .btn:hover::before {
+    opacity: 1;
+  }
+  :is(.btn, .hover-host):hover .btn-fly {
+    translate: calc(var(--fly-x) / 6) calc(var(--fly-y) / 6);
+  }
+}
+
 /* ─── Button feedback (components/motion/press-feedback.tsx) ────────────── */
 @property --press-r {
   syntax: "<length>";
@@ -593,33 +774,55 @@ body:has(.eco-field:hover) :is(.tech-coord, .tech-cross-x, .tech-cross-y) {
   }
 }
 
-/* Keep the backdrop's coordinates from running under a button. */
-body:has(.btn:hover) .tech-coord {
+/* Keep the backdrop's coordinates from running under anything clickable. */
+body:has(:is(a, button):hover) .tech-coord {
   opacity: 0 !important;
 }
 
-/* Light from the point of contact, over the fill and under the label. */
-.btn[data-press]::before {
+/* Hover: a light sits under the pointer. Press: it spreads and fades. Its
+   colour always moves away from the label's, so contrast only goes up. */
+.btn {
+  --btn-light: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.btn-primary {
+  --btn-light: #5b21b6;
+}
+.dark .btn-primary {
+  --btn-light: #ffc2dc;
+}
+.btn-ink {
+  --btn-light: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.btn::before {
+  --press-r: 90px;
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
+  opacity: 0;
   background: radial-gradient(
-    circle at var(--press-x) var(--press-y),
-    color-mix(in srgb, currentColor 26%, transparent),
+    circle at var(--press-x, 50%) var(--press-y, 50%),
+    var(--btn-light),
     transparent var(--press-r)
   );
-  animation: press-light 650ms var(--motion-ease) both;
+  transition: opacity var(--hover) var(--motion-ease);
+}
+.btn[data-press]::before {
+  animation: press-light 700ms var(--motion-ease);
 }
 @keyframes press-light {
-  from {
-    --press-r: 8px;
+  0% {
+    --press-r: 24px;
     opacity: 1;
   }
-  to {
-    --press-r: 220px;
+  70% {
+    --press-r: 280px;
+    opacity: 0;
+  }
+  71% {
+    --press-r: 90px;
     opacity: 0;
   }
 }
@@ -659,6 +862,11 @@ body:has(.btn:hover) .tech-coord {
 .btn-fly {
   --fly-x: 14px;
   --fly-y: -14px;
+  transition: translate var(--hover) var(--motion-ease);
+}
+.btn-fly[data-fly="left"] {
+  --fly-x: -14px;
+  --fly-y: 0px;
 }
 .btn-fly[data-fly="down"] {
   --fly-x: 0px;

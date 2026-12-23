@@ -28,10 +28,10 @@ export function CaseStudyView({ slug }: { slug: string }) {
     <article className="relative z-10 mx-auto max-w-5xl px-4 pt-28 md:pt-40 pb-24">
       <Link
         href="/#projectList"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded"
+        className="hover-host inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {t("case.back")}
+        <ArrowLeft data-fly="left" className="btn-fly h-4 w-4" aria-hidden="true" />
+        <span className="hover-line">{t("case.back")}</span>
       </Link>
 
       <header className={`${enter} mt-8`}>
@@ -55,10 +55,10 @@ export function CaseStudyView({ slug }: { slug: string }) {
             href={study.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClass("secondary", "md", "group mt-8")}
+            className={buttonClass("secondary", "md", "mt-8")}
           >
             {t("case.live")}
-            <ArrowUpRight className="btn-fly h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
           </a>
         )}
 
@@ -124,12 +124,12 @@ export function CaseStudyView({ slug }: { slug: string }) {
       <nav className="mt-16 flex flex-col gap-4 border-t border-border/40 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href={next.href}
-          className="group inline-flex flex-col rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="hover-host inline-flex flex-col rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
           <span className="text-xs uppercase tracking-wider text-muted-foreground">{t("case.next")}</span>
-          <span className="mt-1 inline-flex items-center gap-1 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
-            {next.title}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          <span className="mt-1 inline-flex items-center gap-1 text-lg font-semibold text-foreground">
+            <span className="hover-line">{next.title}</span>
+            <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
           </span>
         </Link>
         <EmailButton>{t("about.workWithMe")}</EmailButton>

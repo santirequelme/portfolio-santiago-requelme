@@ -54,7 +54,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative h-8 w-8 rounded-control text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="hover-icon"
       aria-label="Toggle theme"
     >
       <motion.div

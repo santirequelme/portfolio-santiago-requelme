@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { ArrowUpRight, Download, Play } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
+import { ArrowBadge } from "@/components/motion/arrow-badge"
 import { Magnetic } from "@/components/motion/magnetic"
 import { CornerMarks, Dimension, SelectionOverlay } from "@/components/tech/annotations"
 import { buttonClass, chipAccentClass, chipClass, type ButtonSize, type ButtonVariant } from "@/lib/ui"
@@ -35,14 +36,14 @@ const COPY = {
     chips: "Chips",
     card: "Card",
     cardTitle: "Project card",
-    cardBody: "Inset media, underline-on-hover title, filling arrow badge.",
+    cardBody: "Inset media, focus corners, a title line that draws in and an arrow that leaves as the next one arrives.",
     motion: "Motion",
     motionNote: "Content comes into focus: blur, opacity and a short rise, 800ms with 120ms between related items. Nothing bounces. Press play to see it, and the curves behind it.",
     play: "Play",
     duration: "Durations",
     annotations: "Annotations",
     annotationsNote:
-      "Design-tool marks that frame content: registration corners, live dimension lines and a selection box on hover. Decorative only, hidden from assistive tech.",
+      "Design-tool marks that frame content: registration corners, live dimension lines and focus corners on hover. Decorative only, hidden from assistive tech.",
     hover: "Hover me",
   },
   es: {
@@ -69,14 +70,14 @@ const COPY = {
     chips: "Chips",
     card: "Tarjeta",
     cardTitle: "Tarjeta de proyecto",
-    cardBody: "Imagen enmarcada, título con subrayado al hover y flecha que se rellena.",
+    cardBody: "Imagen enmarcada, esquinas de foco, una línea que se dibuja bajo el título y una flecha que sale mientras entra la siguiente.",
     motion: "Motion",
     motionNote: "El contenido entra en foco: blur, opacidad y una subida corta, 800ms con 120ms entre elementos relacionados. Nada rebota. Dale play para verlo, junto con las curvas.",
     play: "Play",
     duration: "Duraciones",
     annotations: "Anotaciones",
     annotationsNote:
-      "Marcas de herramienta de diseño que enmarcan el contenido: esquinas de registro, cotas con la medida real y una selección al hacer hover. Solo decorativas, ocultas para tecnologías de asistencia.",
+      "Marcas de herramienta de diseño que enmarcan el contenido: esquinas de registro, cotas con la medida real y esquinas de foco al hacer hover. Solo decorativas, ocultas para tecnologías de asistencia.",
     hover: "Pasa el cursor",
   },
 }
@@ -468,9 +469,10 @@ export function SystemView() {
             ))}
           </div>
 
-          <a href="#" onClick={(e) => e.preventDefault()} className="sys-item group flex flex-col rounded-card border border-border bg-card p-1.5 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-primary/30 md:col-span-2 md:flex-row">
+          <a href="#" onClick={(e) => e.preventDefault()} className="sys-item hover-host relative flex flex-col rounded-card border border-border bg-card p-1.5 md:col-span-2 md:flex-row">
+            <SelectionOverlay />
             <div className="relative aspect-video overflow-hidden rounded-inner bg-secondary md:w-1/2">
-              <svg viewBox="0 0 320 180" className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" aria-hidden="true">
+              <svg viewBox="0 0 320 180" className="absolute inset-0 hover-media h-full w-full" aria-hidden="true">
                 <rect width="320" height="180" className="fill-secondary" />
                 <g className="stroke-foreground/30" strokeWidth="1">
                   {Array.from({ length: 9 }, (_, i) => (
@@ -484,16 +486,13 @@ export function SystemView() {
             <div className="flex flex-1 items-start justify-between gap-4 p-5">
               <div>
                 <h3 className="text-lg">
-                  <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_1.5px]">
+                  <span className="hover-line">
                     {c.cardTitle}
                   </span>
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">{c.cardBody}</p>
               </div>
-              <span className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-control border border-border transition-colors duration-500 group-hover:border-primary group-hover:text-primary-foreground">
-                <span className="absolute inset-0 scale-0 bg-[image:var(--gradient-action)] transition-transform duration-500 group-hover:scale-100" />
-                <ArrowUpRight className="relative h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
-              </span>
+              <ArrowBadge />
             </div>
           </a>
         </div>
@@ -544,7 +543,7 @@ export function SystemView() {
               CornerMarks · Dimension
             </span>
           </div>
-          <div className="sys-item group relative flex h-40 items-center justify-center rounded-card border border-border bg-card">
+          <div className="sys-item hover-host relative flex h-40 items-center justify-center rounded-card border border-border bg-card">
             <SelectionOverlay />
             <span className="font-mono text-xs text-muted-foreground">SelectionOverlay - {c.hover}</span>
           </div>

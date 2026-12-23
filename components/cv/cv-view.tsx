@@ -8,6 +8,8 @@ import { useLanguage } from "@/contexts/language-context"
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap"
 import { Magnetic } from "@/components/motion/magnetic"
 import { EmailButton } from "@/components/email-button"
+import { ArrowBadge } from "@/components/motion/arrow-badge"
+import { SelectionOverlay } from "@/components/tech/annotations"
 import { FocusText } from "@/components/motion/reveal"
 import { SkillsMarquee } from "@/components/skills-marquee"
 import { buttonClass, chipAccentClass } from "@/lib/ui"
@@ -223,7 +225,7 @@ export function CvView() {
           {ACHIEVEMENTS.map((a) => (
             <li
               key={a.label.en}
-              className="cv-stat group relative overflow-hidden rounded-card border border-border bg-card/70 p-8 transition-colors duration-300 hover:border-foreground/25"
+              className="cv-stat group relative overflow-hidden rounded-card border border-border bg-card/70 p-8"
             >
               <p className="font-display text-5xl md:text-6xl font-bold tracking-tight text-foreground">
                 {a.from > 0 && (
@@ -274,7 +276,7 @@ export function CvView() {
                 </div>
                 <p className="mt-1 text-lg font-medium text-primary">
                   {role.url ? (
-                    <a href={role.url} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">
+                    <a href={role.url} target="_blank" rel="noopener noreferrer" className="hover-line">
                       {role.company}
                     </a>
                   ) : (
@@ -320,15 +322,16 @@ export function CvView() {
                 href={w.url}
                 target={internal ? undefined : "_blank"}
                 rel={internal ? undefined : "noopener noreferrer"}
-                className="cv-work-card group relative flex-shrink-0 w-[80vw] md:w-[38vw] lg:w-[30vw] snap-center rounded-card border border-border bg-card/80 p-1.5"
+                className="cv-work-card hover-host relative flex-shrink-0 w-[80vw] md:w-[38vw] lg:w-[30vw] snap-center rounded-card border border-border bg-card/80 p-1.5"
               >
+                <SelectionOverlay />
                 <div className="relative aspect-[4/3] overflow-hidden rounded-inner bg-secondary">
                   <Image
                     src={w.image}
                     alt={w.title}
                     fill
                     sizes="(max-width: 768px) 80vw, 38vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                    className="object-cover hover-media"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   <span className="absolute left-3 top-3 rounded-tag bg-black/50 px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-white backdrop-blur">
@@ -336,11 +339,10 @@ export function CvView() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-5">
-                  <h3 className="text-lg font-semibold text-foreground">{w.title}</h3>
-                  <ArrowUpRight
-                    className="h-5 w-5 text-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    aria-hidden="true"
-                  />
+                  <h3 className="text-lg font-semibold text-foreground">
+                    <span className="hover-line">{w.title}</span>
+                  </h3>
+                  <ArrowBadge />
                 </div>
               </Link>
             )
