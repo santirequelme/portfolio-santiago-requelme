@@ -59,10 +59,10 @@ export function ProjectsList() {
       url: "/work/wellbeinn-mate-app",
     },
     {
-      title: t("projects.wellbeinn-band.title"),
-      description: t("projects.wellbeinn-band.description"),
-      image: "/images/wellbeinn-band.jpg",
-      url: "https://wellbeinn.com/products/wellbeinn-band",
+      title: t("projects.smartband.title"),
+      description: t("projects.smartband.description"),
+      image: "/images/smartband.webp",
+      url: "/landings/smartband.html",
     },
     {
       title: t("projects.supply-chain-dashboard.title"),
@@ -89,10 +89,10 @@ export function ProjectsList() {
       url: "/system",
     },
     {
-      title: t("projects.smartband.title"),
-      description: t("projects.smartband.description"),
-      image: "/images/smartband.webp",
-      url: "/landings/smartband.html",
+      title: t("projects.wellbeinn-band.title"),
+      description: t("projects.wellbeinn-band.description"),
+      image: "/images/wellbeinn-band.jpg",
+      url: "https://wellbeinn.com/products/wellbeinn-band",
     },
     {
       title: t("projects.pulse-app.title"),

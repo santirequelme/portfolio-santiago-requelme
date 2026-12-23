@@ -118,7 +118,7 @@ export function Header() {
     <>
       {/* Desktop Navigation */}
       <header
-        className="animate-in fade-in slide-in-from-top-10 duration-500 ease-out fill-mode-both motion-reduce:animate-none hidden md:block fixed top-6 left-1/2 z-50 -translate-x-1/2 pointer-events-none"
+        className="animate-in fade-in slide-in-from-top-10 duration-500 ease-out fill-mode-backwards motion-reduce:animate-none hidden md:block fixed top-6 left-1/2 z-50 -translate-x-1/2 pointer-events-none"
       >
         <motion.div
           layout
@@ -128,10 +128,10 @@ export function Header() {
           }}
           transition={{ duration: 0.5, ease: EASE_FOCUS }}
           className={cn(
-            "pointer-events-auto rounded-panel border backdrop-blur-xl",
+            "nav-glass pointer-events-auto rounded-panel border",
             scrolled
-              ? "bg-background/80 border-border/70 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.25)]"
-              : "bg-background/60 border-border/60 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.2)]"
+              ? "border-border/70 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.25)]"
+              : "border-border/60 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.2)]"
           )}
         >
           <div className="flex items-center justify-between pl-3 pr-2 py-2 gap-8">
@@ -206,7 +206,7 @@ export function Header() {
 
       {/* Mobile Navigation - Top Fixed */}
       <header
-        className="animate-in fade-in slide-in-from-top-10 duration-500 ease-out fill-mode-both motion-reduce:animate-none md:hidden fixed top-0 left-0 right-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/60"
+        className="animate-in fade-in slide-in-from-top-10 duration-500 ease-out fill-mode-backwards motion-reduce:animate-none md:hidden fixed top-0 left-0 right-0 z-50 nav-glass border-b border-border/50"
       >
         <div className="flex items-center justify-between px-4 py-3">
           {/* Logo */}

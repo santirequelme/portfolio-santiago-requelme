@@ -491,6 +491,15 @@ html {
   }
 }
 
+/* Frosted bar: the page passes behind it as colour, never as readable shapes.
+   Its entrance animation must not keep a forwards fill: a lingering opacity
+   animation on the header isolates it from the page and the blur sees nothing.
+   Larger radii than this leave a sharp ghost of the text in a bar this short. */
+.nav-glass {
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
 /* Navigation marker (components/nav-items.tsx) */
 .nav-marker {
   position: absolute;

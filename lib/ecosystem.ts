@@ -168,9 +168,39 @@ export const ECOSYSTEM: TechGroup[] = [
       },
     ],
   },
+  {
+    // Described as a way of working, not as shipped apps: only Swift has public
+    // evidence (the AI Lab templates). Add a "seen" link when there is a project.
+    id: "native",
+    title: { en: "Cross-platform with AI", es: "Multiplataforma con IA" },
+    body: { en: "One design language, spoken natively.", es: "Un mismo lenguaje de diseño, en cada plataforma." },
+    items: [
+      {
+        id: "rn", name: "React Native", lead: true, depth: 0,
+        note: {
+          en: "The React and TypeScript I already work in, taken to iOS and Android. AI speeds up the platform details; I direct the design and review the code.",
+          es: "El React y el TypeScript que ya uso, llevados a iOS y Android. La IA acelera los detalles de cada plataforma; yo dirijo el diseño y reviso el código.",
+        },
+      },
+      {
+        id: "flutter", name: "Flutter", depth: 1,
+        note: {
+          en: "The same tokens, states and behaviour expressed as widgets, with AI translating my component specs into Dart.",
+          es: "Los mismos tokens, estados y comportamientos expresados como widgets, con IA que traduce mis specs de componentes a Dart.",
+        },
+      },
+      {
+        id: "swift", name: "Swift · iOS", depth: 1, seen: LAB,
+        note: {
+          en: "SwiftUI components built from the same tokens and specs as the web, following iOS touch targets.",
+          es: "Componentes en SwiftUI a partir de los mismos tokens y specs que la web, con las áreas táctiles de iOS.",
+        },
+      },
+    ],
+  },
 ]
 
-// Undirected: each pair works together in real projects.
+// Undirected: each pair works together.
 const LINKS: [string, string][] = [
   ["uxui", "figma"], ["uxui", "prototyping"], ["uxui", "a11y"], ["uxui", "ds"],
   ["figma", "ds"], ["figma", "tokens"], ["figma", "prototyping"],
@@ -181,6 +211,9 @@ const LINKS: [string, string][] = [
   ["angular", "ts"], ["angular", "scss"], ["angular", "tailwind"],
   ["ts", "js"], ["next", "ts"], ["next", "tailwind"],
   ["ai-dev", "claude"], ["ai-dev", "cursor"], ["claude", "cursor"], ["claude", "react"], ["cursor", "angular"],
+  ["rn", "react"], ["rn", "ts"], ["rn", "tokens"], ["rn", "ai-dev"], ["rn", "claude"],
+  ["flutter", "tokens"], ["flutter", "ds"], ["flutter", "ai-dev"], ["flutter", "claude"],
+  ["swift", "tokens"], ["swift", "ds"], ["swift", "a11y"], ["swift", "ai-dev"],
 ]
 
 export const TECHS = ECOSYSTEM.flatMap((g) => g.items)
