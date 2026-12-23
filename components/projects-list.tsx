@@ -140,19 +140,19 @@ export function ProjectsList() {
   }
 
   return (
-    <section ref={sectionRef} id="projectList" className="relative py-32 px-4">
+    <section ref={sectionRef} id="projectList" className="relative scroll-mt-20 px-4 pb-32 pt-8">
       <div className="mx-auto max-w-7xl">
         <SectionMarker
           index="01"
           label={t("projects.title")}
           meta={`${String(projects.length).padStart(2, "0")} · 2020 - 2026`}
-          className="mb-16"
+          className="mb-8"
         />
 
         {/* Section Header */}
-        <div className="text-center mb-20">
-          <FocusText text={t("projects.title")} className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-6" />
-          <Reveal as="p" index={1} exit className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
+        <div className="mb-10 flex flex-col gap-4 text-center md:flex-row md:items-end md:justify-between md:gap-10 md:text-left">
+          <FocusText text={t("projects.title")} className="font-display text-5xl md:text-6xl font-bold tracking-tight" />
+          <Reveal as="p" index={1} exit className="text-pretty text-lg leading-relaxed text-muted-foreground md:max-w-sm">
             {t("projects.subtitle")}
           </Reveal>
         </div>

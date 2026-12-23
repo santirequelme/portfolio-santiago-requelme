@@ -134,7 +134,7 @@ export function Header() {
               : "border-border/60 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.2)]"
           )}
         >
-          <div className="flex items-center justify-between pl-3 pr-2 py-2 gap-8">
+          <div className="flex items-center justify-between pl-3 pr-2 py-2 gap-3 lg:gap-8">
             {/* Logo */}
             <LogoButton />
 
