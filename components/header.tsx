@@ -9,7 +9,7 @@ import { LanguageToggle } from "./language-toggle"
 import { NavItems, useActiveNav } from "./nav-items"
 import { useLanguage } from "@/contexts/language-context"
 import { cn } from "@/lib/utils"
-import { buttonClass } from "@/lib/ui"
+import { EMAIL, EmailButton } from "./email-button"
 import { EASE_FOCUS } from "@/lib/motion"
 
 // Logo aislado para que el estado de click no re-renderice todo el Header
@@ -75,7 +75,7 @@ export function Header() {
     { name: t("nav.about"), href: "/#about" },
     { name: t("nav.cv"), href: "/cv" },
     { name: t("nav.lab"), href: "/lab" },
-    { name: t("nav.contact"), href: "mailto:santireke37@gmail.com" },
+    { name: t("nav.contact"), href: `mailto:${EMAIL}` },
   ]
 
   useEffect(() => {
@@ -196,12 +196,7 @@ export function Header() {
               <LanguageToggle />
 
               {/* Hire CTA Button */}
-              <a
-                href="mailto:santireke37@gmail.com"
-                className={buttonClass("primary", "sm")}
-              >
-                {t("header.hireMe")}
-              </a>
+              <EmailButton size="sm">{t("header.hireMe")}</EmailButton>
             </div>
           </div>
         </motion.div>
@@ -367,13 +362,7 @@ export function Header() {
                   transition={{ duration: 0.3, delay: 0.4 }}
                   className="mb-8"
                 >
-                  <a
-                    href="mailto:santireke37@gmail.com"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={buttonClass("primary", "lg", "w-full")}
-                  >
-                    {t("header.hireMe")}
-                  </a>
+                  <EmailButton className="w-full">{t("header.hireMe")}</EmailButton>
                 </motion.div>
 
                 {/* Footer Info */}

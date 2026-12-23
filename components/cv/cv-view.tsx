@@ -7,6 +7,7 @@ import { ArrowUpRight, Download, Mail } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap"
 import { Magnetic } from "@/components/motion/magnetic"
+import { EmailButton } from "@/components/email-button"
 import { FocusText } from "@/components/motion/reveal"
 import { SkillsMarquee } from "@/components/skills-marquee"
 import { buttonClass, chipAccentClass } from "@/lib/ui"
@@ -194,10 +195,11 @@ export function CvView() {
           <Magnetic>
             <button
               type="button"
-              onClick={() => window.print()}
+              // The dialog freezes the page, so let the arrow land first.
+              onClick={() => setTimeout(() => window.print(), 420)}
               className={buttonClass("primary", "lg")}
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download className="btn-fly h-4 w-4" data-fly="down" aria-hidden="true" />
               {t("cv.download")}
             </button>
           </Magnetic>
@@ -208,7 +210,7 @@ export function CvView() {
             className={buttonClass("secondary", "lg")}
           >
             LinkedIn
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <ArrowUpRight className="btn-fly h-4 w-4 text-muted-foreground" aria-hidden="true" />
           </a>
         </div>
 
@@ -399,13 +401,10 @@ export function CvView() {
         />
         <div className="mt-12 flex justify-center">
           <Magnetic strength={0.4}>
-            <a
-              href="mailto:santireke37@gmail.com"
-              className={buttonClass("primary", "lg", "px-8")}
-            >
+            <EmailButton className="px-8">
               <Mail className="h-5 w-5" aria-hidden="true" />
               {t("cv.ctaButton")}
-            </a>
+            </EmailButton>
           </Magnetic>
         </div>
       </section>

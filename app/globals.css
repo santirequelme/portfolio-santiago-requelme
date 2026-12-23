@@ -579,6 +579,137 @@ body:has(.eco-field:hover) :is(.tech-coord, .tech-cross-x, .tech-cross-y) {
   );
 }
 
+/* ─── Button feedback (components/motion/press-feedback.tsx) ────────────── */
+@property --press-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+/* Keep the backdrop's coordinates from running under a button. */
+body:has(.btn:hover) .tech-coord {
+  opacity: 0 !important;
+}
+
+/* Light from the point of contact, over the fill and under the label. */
+.btn[data-press]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--press-x) var(--press-y),
+    color-mix(in srgb, currentColor 26%, transparent),
+    transparent var(--press-r)
+  );
+  animation: press-light 650ms var(--motion-ease) both;
+}
+@keyframes press-light {
+  from {
+    --press-r: 8px;
+    opacity: 1;
+  }
+  to {
+    --press-r: 220px;
+    opacity: 0;
+  }
+}
+
+/* The same focus corners as the technology field, closing in on the click. */
+.btn[data-lock]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  border: 2px solid var(--primary);
+  --corner: linear-gradient(#000 0 0) border-box no-repeat;
+  mask:
+    var(--corner) 0 0 / 9px 9px,
+    var(--corner) 100% 0 / 9px 9px,
+    var(--corner) 0 100% / 9px 9px,
+    var(--corner) 100% 100% / 9px 9px;
+  animation: focus-lock 620ms var(--motion-ease) both;
+}
+@keyframes focus-lock {
+  0% {
+    inset: -12px;
+    opacity: 0;
+  }
+  35%,
+  65% {
+    inset: -4px;
+    opacity: 1;
+  }
+  100% {
+    inset: -4px;
+    opacity: 0;
+  }
+}
+
+/* Icons act out where the button leads: they leave and the next one arrives. */
+.btn-fly {
+  --fly-x: 14px;
+  --fly-y: -14px;
+}
+.btn-fly[data-fly="down"] {
+  --fly-x: 0px;
+  --fly-y: 14px;
+}
+.btn[data-lock] .btn-fly {
+  animation: btn-fly 520ms var(--motion-ease);
+}
+@keyframes btn-fly {
+  45% {
+    opacity: 0;
+    transform: translate(var(--fly-x), var(--fly-y));
+  }
+  46% {
+    opacity: 0;
+    transform: translate(calc(var(--fly-x) * -1), calc(var(--fly-y) * -1));
+  }
+}
+
+/* A label that refocuses into another (components/email-button.tsx). */
+.btn-swap {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+}
+.btn-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 300ms var(--motion-ease),
+    filter 300ms var(--motion-ease);
+}
+.btn-swap > :last-child,
+[data-swapped] > .btn-swap > :first-child {
+  opacity: 0;
+  filter: blur(6px);
+}
+[data-swapped] > .btn-swap > :last-child {
+  opacity: 1;
+  filter: none;
+}
+
+/* Theme change opens like an aperture (components/theme-toggle.tsx). */
+.theme-opening::view-transition-old(root),
+.theme-opening::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-opening * {
+  transition: none !important;
+}
+
 /* Printable CV: show everything in its final state on a light page */
 @media print {
   @page {

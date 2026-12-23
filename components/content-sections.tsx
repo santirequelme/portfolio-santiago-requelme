@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
 import { Magnetic } from "./motion/magnetic"
-import { buttonClass } from "@/lib/ui"
+import { EmailButton } from "./email-button"
 import { SectionMarker } from "./tech/annotations"
 import { Ecosystem } from "./tech/ecosystem"
 import { FocusText, Reveal } from "./motion/reveal"
@@ -120,19 +120,7 @@ function CTAButton({ label }: { label: string }) {
   return (
     <Reveal className="flex justify-center pt-8">
       <Magnetic strength={0.4}>
-        <motion.a
-          href="mailto:santireke37@gmail.com"
-          className={buttonClass("primary", "lg", "px-8")}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={label}
-              {...focusSwap}
-            >
-              {label}
-            </motion.span>
-          </AnimatePresence>
-        </motion.a>
+        <EmailButton className="px-8">{label}</EmailButton>
       </Magnetic>
     </Reveal>
   )

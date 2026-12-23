@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { EASE_FOCUS } from "@/lib/motion"
 import { useLanguage } from "@/contexts/language-context"
 
 export function LanguageToggle() {
@@ -15,9 +16,8 @@ export function LanguageToggle() {
           x: language === "en" ? 2 : "calc(100% + 2px)",
         }}
         transition={{
-          type: "spring",
-          stiffness: 400,
-          damping: 30,
+          duration: 0.4,
+          ease: EASE_FOCUS,
         }}
       />
 

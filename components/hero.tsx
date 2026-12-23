@@ -194,13 +194,13 @@ export function Hero() {
             <Magnetic strength={0.2}>
               <Link href="#projectList" onClick={handleScrollToProjects} className={buttonClass("primary", "lg", "group")}>
                 {t("hero.viewProjects")}
-                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+                <ArrowDown data-fly="down" className="btn-fly h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
               </Link>
             </Magnetic>
             <Link href="/cv" className={buttonClass("secondary", "lg", "group")}>
               {t("hero.viewCv")}
               <ArrowUpRight
-                className="h-4 w-4 text-muted-foreground transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="btn-fly h-4 w-4 text-muted-foreground transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
                 aria-hidden="true"
               />
             </Link>

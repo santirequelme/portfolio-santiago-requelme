@@ -2,10 +2,10 @@
 // chip on the site speaks the same visual language.
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium select-none " +
-  "transition-[background-color,border-color,color,box-shadow,transform,filter] duration-200 ease-out " +
+  "btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium select-none " +
+  "transition-[background-color,border-color,color,box-shadow,transform,scale,filter] duration-200 ease-out " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
-  "active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+  "active:scale-[0.97] active:duration-75 disabled:pointer-events-none disabled:opacity-50"
 
 const sizes = {
   sm: "h-8 px-3 text-[13px]",

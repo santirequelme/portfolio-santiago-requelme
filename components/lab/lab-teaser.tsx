@@ -35,7 +35,7 @@ export function LabTeaser() {
             <Reveal as="p" index={3} className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{c.body}</Reveal>
             <Link href="/lab" className={buttonClass("primary", "md", "mt-6")}>
               {c.cta}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 

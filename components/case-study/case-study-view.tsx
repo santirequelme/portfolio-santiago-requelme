@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies"
 import { CaseStudyDemo } from "./demos"
+import { EmailButton } from "@/components/email-button"
 import { FocusText, Reveal } from "@/components/motion/reveal"
 import { buttonClass, chipClass } from "@/lib/ui"
 
@@ -57,7 +58,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
             className={buttonClass("secondary", "md", "group mt-8")}
           >
             {t("case.live")}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowUpRight className="btn-fly h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         )}
 
@@ -131,10 +132,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           </span>
         </Link>
-        <a href="mailto:santireke37@gmail.com" className={buttonClass("primary", "lg")}
-        >
-          {t("about.workWithMe")}
-        </a>
+        <EmailButton>{t("about.workWithMe")}</EmailButton>
       </nav>
     </article>
   )

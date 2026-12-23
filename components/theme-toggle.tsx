@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 import { motion } from "framer-motion"
 
 export function ThemeToggle() {
@@ -15,11 +16,35 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("dark", initialTheme === "dark")
   }, [])
 
-  const toggleTheme = () => {
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement
     const newTheme = theme === "light" ? "dark" : "light"
-    setTheme(newTheme)
     localStorage.setItem("theme", newTheme)
-    document.documentElement.classList.toggle("dark", newTheme === "dark")
+    const apply = () => {
+      flushSync(() => setTheme(newTheme))
+      root.classList.toggle("dark", newTheme === "dark")
+    }
+
+    // The new theme opens from the button like an aperture, where supported.
+    if (!document.startViewTransition || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      apply()
+      return
+    }
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    root.classList.add("theme-opening")
+    const transition = document.startViewTransition(apply)
+    transition.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {}) // Skipped, for example by a second click: the theme is already applied.
+    transition.finished.finally(() => root.classList.remove("theme-opening"))
   }
 
   if (!mounted) {

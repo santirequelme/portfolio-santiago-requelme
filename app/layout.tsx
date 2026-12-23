@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { GeistPixelSquare } from "geist/font/pixel"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { PressFeedback } from "@/components/motion/press-feedback"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { LanguageProvider } from "@/contexts/language-context"
 import { SkipLink } from "@/components/skip-link"
@@ -119,6 +120,7 @@ export default function RootLayout({
         <LanguageProvider>
           <MotionProvider>
             <SkipLink />
+            <PressFeedback />
             {children}
           </MotionProvider>
           <Analytics />
