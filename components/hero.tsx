@@ -10,6 +10,7 @@ import { useLanguage } from "@/contexts/language-context"
 import { Magnetic } from "./motion/magnetic"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { buttonClass } from "@/lib/ui"
+import { focusSwap } from "@/lib/motion"
 import { CornerMarks, Dimension } from "./tech/annotations"
 import { gsap, useGSAP, MOTION_OK, FINE_POINTER } from "@/lib/gsap"
 
@@ -113,7 +114,7 @@ export function Hero() {
   }
 
   const enter =
-    "animate-in fade-in slide-in-from-bottom-10 duration-700 ease-out fill-mode-both motion-reduce:animate-none"
+    "enter-focus"
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center px-4 pt-20 md:pt-32 pb-16">
@@ -143,33 +144,29 @@ export function Hero() {
               ))}
             </div>
           <h1
-            className={`${enter} delay-100 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-10`}
+            className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-10`}
           >
-            <span className="block">{t("hero.title")}</span>
+            <span className={`${enter} delay-100 block`}>{t("hero.title")}</span>
+            <span className={`${enter} block delay-300`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={t("hero.subtitle")}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
+                {...focusSwap}
                 className="text-gradient mx-auto block w-fit pb-1 lg:mx-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2"
               >
                 {t("hero.subtitle")}
               </motion.span>
             </AnimatePresence>
+            </span>
           </h1>
           </div>
 
           {/* Description with language animation */}
-          <div className={`${enter} delay-200`}>
+          <div className={`${enter} delay-500`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={t("hero.description")}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
+                {...focusSwap}
                 className="text-lg sm:text-xl text-muted-foreground dark:text-foreground/85 leading-relaxed text-pretty mb-10 max-w-xl lg:mx-0 mx-auto"
               >
                 {t("hero.description")}
@@ -178,7 +175,7 @@ export function Hero() {
           </div>
 
           {/* Proof up front: the three results recruiters ask about first. */}
-          <dl className={`${enter} delay-200 mb-10 grid max-w-xl grid-cols-3 gap-4 lg:mx-0 mx-auto text-left`}>
+          <dl className={`${enter} delay-[600ms] mb-10 grid max-w-xl grid-cols-3 gap-4 lg:mx-0 mx-auto text-left`}>
             {[1, 2, 3].map((n) => (
               <div key={n} className="border-l border-border pl-3">
                 <dt className="sr-only">{t(`hero.metric${n}.label`)}</dt>
@@ -193,7 +190,7 @@ export function Hero() {
           </dl>
 
           {/* Actions: primary + secondary */}
-          <div className={`${enter} delay-300 flex flex-wrap items-center justify-center gap-3 lg:justify-start`}>
+          <div className={`${enter} delay-700 flex flex-wrap items-center justify-center gap-3 lg:justify-start`}>
             <Magnetic strength={0.2}>
               <Link href="#projectList" onClick={handleScrollToProjects} className={buttonClass("primary", "lg", "group")}>
                 {t("hero.viewProjects")}
@@ -212,7 +209,7 @@ export function Hero() {
 
         {/* Right side: profile photo presented as a design-tool frame */}
         <div
-          className={`${enter} delay-300 lg:w-[30%] w-full max-w-sm pr-8 pb-10`}
+          className={`${enter} delay-200 lg:w-[30%] w-full max-w-sm pr-8 pb-10`}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >

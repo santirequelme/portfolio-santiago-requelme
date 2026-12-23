@@ -392,6 +392,193 @@ html {
   }
 }
 
+/* ─── Motion language: things come into focus ───────────────────────────── */
+:root {
+  --motion-focus: 800ms;
+  --motion-stagger: 120ms;
+  --motion-ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+  --focus-blur: 10px;
+  --focus-rise: 20px;
+  --exit-blur: 3px;
+}
+
+/* Lighter on phones: less blur to paint, shorter waits, no blur on the way out. */
+@media (max-width: 767px) {
+  :root {
+    --motion-focus: 700ms;
+    --motion-stagger: 70ms;
+    --focus-blur: 5px;
+    --focus-rise: 14px;
+    --exit-blur: 0px;
+  }
+}
+
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--focus-blur));
+    transform: translateY(var(--focus-rise));
+  }
+}
+
+@layer components {
+  /* On load, for content above the fold: needs no script. */
+  .enter-focus {
+    animation: focus-in var(--motion-focus) var(--motion-ease) backwards;
+  }
+  /* For content that swaps in place. */
+  .refocus {
+    --focus-rise: 0px;
+    animation: focus-in 380ms var(--motion-ease) backwards;
+  }
+}
+
+/* Focus reveals (components/motion/reveal.tsx). The .reveals class is only
+   present when motion is allowed, so the default is fully visible content. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveals [data-reveal],
+  .reveals .reveal-word {
+    --delay: calc(var(--i, 0) * var(--motion-stagger));
+    --blur: calc(var(--focus-blur) + var(--depth, 0) * 3px);
+    transition-property: opacity, filter, transform, clip-path;
+    transition-duration: var(--motion-focus);
+    transition-timing-function: var(--motion-ease);
+  }
+  .reveals .reveal-word {
+    display: inline-block;
+  }
+  .reveals [data-state="in"]:not([data-reveal="words"]),
+  .reveals [data-state="in"] > .reveal-word {
+    transition-delay: var(--delay);
+  }
+
+  .reveals [data-reveal="focus"]:not([data-state], :focus-within),
+  .reveals [data-reveal="words"]:not([data-state]) > .reveal-word {
+    opacity: 0;
+    filter: blur(var(--blur));
+    transform: translateY(calc(var(--focus-rise) + var(--depth, 0) * 6px));
+  }
+  .reveals [data-reveal="plate"]:not([data-state], :focus-within) {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  .reveals [data-reveal="aperture"] {
+    clip-path: inset(0);
+  }
+  .reveals [data-reveal="aperture"]:not([data-state], :focus-within) {
+    opacity: 0;
+    clip-path: inset(16% 12%);
+    filter: blur(var(--focus-blur));
+    transform: scale(1.05);
+  }
+
+  /* Leaving through the top: soften, and sharpen again on the way back. */
+  .reveals [data-exit][data-state="past"] {
+    opacity: 0.35;
+    filter: blur(var(--exit-blur));
+    transition-duration: 450ms;
+  }
+  .reveals [data-exit][data-state="back"] {
+    transition-duration: 450ms;
+  }
+}
+
+/* Project grid: pointing at one card lets the others step back. */
+@media (hover: hover) {
+  #projects-grid:has(.project-link:hover) .project-link:not(:hover, :focus-visible) {
+    opacity: 0.55;
+  }
+}
+
+/* Navigation marker (components/nav-items.tsx) */
+.nav-marker {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+  transition:
+    transform 450ms var(--motion-ease),
+    width 450ms var(--motion-ease),
+    opacity 250ms ease,
+    filter 250ms ease;
+}
+.nav-marker[data-on] {
+  opacity: 1;
+  filter: none;
+}
+@media (hover: hover) {
+  .nav-items:has(a:hover) a:not(:hover, :focus-visible) {
+    opacity: 0.6;
+  }
+}
+
+/* ─── Technology field (components/tech/ecosystem.tsx) ──────────────────── */
+.eco-item {
+  cursor: pointer;
+  color: var(--foreground);
+  transform-origin: left center;
+  transition:
+    color 300ms ease,
+    opacity 400ms var(--motion-ease),
+    filter 400ms var(--motion-ease),
+    transform 400ms var(--motion-ease);
+}
+.eco-item[data-plane="self"] {
+  color: var(--primary);
+}
+.eco-field[data-racked] .eco-item[data-plane="far"] {
+  opacity: 0.28;
+  filter: blur(2px);
+  transform: scale(0.97);
+}
+@media (max-width: 767px) {
+  .eco-field[data-racked] .eco-item[data-plane="far"] {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* The backdrop's own crosshair makes way for the reticle. */
+body:has(.eco-field:hover) :is(.tech-coord, .tech-cross-x, .tech-cross-y) {
+  opacity: 0 !important;
+}
+
+.eco-reticle {
+  --pad: 3px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.eco-reticle > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  border: 0 solid var(--primary);
+  transition: transform 420ms var(--motion-ease);
+}
+.eco-reticle > :nth-child(1) {
+  border-width: 2px 0 0 2px;
+  transform: translate(calc(var(--x, 0px) - var(--pad)), calc(var(--y, 0px) - var(--pad)));
+}
+.eco-reticle > :nth-child(2) {
+  border-width: 2px 2px 0 0;
+  transform: translate(calc(var(--x, 0px) + var(--w, 0px) + var(--pad) - 11px), calc(var(--y, 0px) - var(--pad)));
+}
+.eco-reticle > :nth-child(3) {
+  border-width: 0 0 2px 2px;
+  transform: translate(calc(var(--x, 0px) - var(--pad)), calc(var(--y, 0px) + var(--h, 0px) + var(--pad) - 11px));
+}
+.eco-reticle > :nth-child(4) {
+  border-width: 0 2px 2px 0;
+  transform: translate(
+    calc(var(--x, 0px) + var(--w, 0px) + var(--pad) - 11px),
+    calc(var(--y, 0px) + var(--h, 0px) + var(--pad) - 11px)
+  );
+}
+
 /* Printable CV: show everything in its final state on a light page */
 @media print {
   @page {
@@ -405,6 +592,8 @@ html {
   main * {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
   }

@@ -6,9 +6,11 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ThemeToggle } from "./theme-toggle"
 import { LanguageToggle } from "./language-toggle"
+import { NavItems, useActiveNav } from "./nav-items"
 import { useLanguage } from "@/contexts/language-context"
 import { cn } from "@/lib/utils"
 import { buttonClass } from "@/lib/ui"
+import { EASE_FOCUS } from "@/lib/motion"
 
 // Logo aislado para que el estado de click no re-renderice todo el Header
 // On the home page it scrolls back to the top; on any other page it navigates home.
@@ -50,52 +52,15 @@ function LogoButton() {
 
         {/* Logo box */}
         <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: rotation }}
-          transition={{ type: "spring", stiffness: 180, damping: 12 }}
+          initial={false}
+          animate={{ rotate: rotation }}
+          transition={{ duration: 0.8, ease: EASE_FOCUS }}
           className="relative flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-shadow duration-150 cursor-pointer"
         >
           <span className="text-sm font-bold text-background select-none">SR</span>
         </motion.div>
       </div>
     </Link>
-  )
-}
-
-// Extracted so that hover state changes don't re-render the entire Header
-function NavItems({ navItems }: { navItems: { name: string; href: string }[] }) {
-  const [activeNavItem, setActiveNavItem] = useState(-1)
-
-  return (
-    <nav
-      className="flex items-center gap-1 flex-shrink-0"
-      onMouseLeave={() => setActiveNavItem(-1)}
-    >
-      {navItems.map((item, index) => (
-        <div key={item.href} className="relative">
-          <Link
-            href={item.href}
-            onMouseEnter={() => setActiveNavItem(index)}
-            className="relative flex px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground z-10"
-          >
-            {item.name}
-          </Link>
-
-          <AnimatePresence>
-            {activeNavItem === index && (
-              <motion.div
-                key="navIndicator"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="absolute inset-0 rounded-control bg-foreground/[0.05] -z-10"
-              />
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
-    </nav>
   )
 }
 
@@ -121,6 +86,8 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const activeNav = useActiveNav(navItems)
 
   // While the mobile menu is open: lock page scroll, keep keyboard focus out of the page behind it, close on Escape
   useEffect(() => {
@@ -159,7 +126,7 @@ export function Header() {
             scale: scrolled ? 0.92 : 1,
             y: scrolled ? 8 : 0,
           }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          transition={{ duration: 0.5, ease: EASE_FOCUS }}
           className={cn(
             "pointer-events-auto rounded-panel border backdrop-blur-xl",
             scrolled
@@ -248,17 +215,13 @@ export function Header() {
           {/* Logo */}
           <Link href="/" aria-label={t("header.backToTop")} className="flex items-center gap-2 group flex-shrink-0">
             <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              whileTap={{ scale: [1, 0.8, 1.15, 0.95, 1] }}
-              transition={{ duration: 0.3 }}
+              whileTap={{ scale: 0.92 }}
+              transition={{ duration: 0.2 }}
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="flex h-8 w-8 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-all duration-300 cursor-pointer"
             >
               <motion.span
                 className="text-sm font-bold text-background"
-                whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                transition={{ duration: 0.4 }}
               >
                 SR
               </motion.span>
@@ -333,9 +296,6 @@ export function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex h-10 w-10 items-center justify-center rounded-control bg-foreground ring-1 ring-inset ring-white/10 group-hover:ring-primary/60 transition-all duration-300"
                   >
                     <span className="text-lg font-bold text-background">SR</span>
@@ -346,21 +306,16 @@ export function Header() {
                 {/* Navigation Links */}
                 <nav className="flex flex-col gap-6 mb-12 flex-1">
                   {navItems.map((item, index) => (
-                    <motion.div
-                      key={item.name}
-                      initial={{ opacity: 0, x: -30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -30 }}
-                      transition={{ duration: 0.3, delay: index * 0.1 }}
-                    >
+                    <div key={item.name} className="refocus" style={{ animationDelay: `${120 + index * 70}ms` }}>
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-2xl font-semibold text-foreground hover:text-primary transition-colors"
+                        aria-current={index === activeNav ? "location" : undefined}
+                        className="inline-flex items-center gap-3 text-2xl font-semibold text-foreground transition-colors hover:text-primary aria-[current]:text-primary"
                       >
                         {item.name}
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
                 </nav>
 

@@ -7,17 +7,16 @@ import { ArrowUpRight, Download, Mail } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap"
 import { Magnetic } from "@/components/motion/magnetic"
+import { FocusText } from "@/components/motion/reveal"
 import { SkillsMarquee } from "@/components/skills-marquee"
 import { buttonClass, chipAccentClass } from "@/lib/ui"
 import { ACHIEVEMENTS, ROLES, WORK, SKILLS, EDUCATION, LANGUAGES } from "@/lib/cv"
 
-function SectionTitle({ index, children }: { index: string; children: React.ReactNode }) {
+function SectionTitle({ index, id, text }: { index: string; id?: string; text: string }) {
   return (
     <div className="cv-section-title flex items-baseline gap-4 mb-12 md:mb-16">
       <span className="font-mono text-sm text-primary">{index}</span>
-      <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tight overflow-hidden">
-        <span className="cv-title-inner inline-block">{children}</span>
-      </h2>
+      <FocusText id={id} text={text} exit={false} className="font-display text-4xl md:text-6xl font-bold tracking-tight" />
       <span className="cv-title-line hidden md:block flex-1 h-px bg-border origin-left" />
     </div>
   )
@@ -32,11 +31,11 @@ export function CvView() {
       const mm = gsap.matchMedia()
 
       mm.add(MOTION_OK, () => {
-        // ── Intro: name letters fall into place, then the rest cascades.
+        // ── Intro: name letters pull into focus, then the rest cascades.
         gsap
           .timeline({ defaults: { ease: "power4.out" } })
-          .from(".cv-char", { yPercent: 120, rotate: 8, duration: 1, stagger: 0.035 })
-          .from(".cv-intro-fade", { y: 24, opacity: 0, duration: 0.8, stagger: 0.1 }, "-=0.6")
+          .from(".cv-char", { opacity: 0, filter: "blur(10px)", y: 14, duration: 0.8, stagger: 0.03, clearProps: "filter" })
+          .from(".cv-intro-fade", { y: 20, opacity: 0, filter: "blur(8px)", duration: 0.8, stagger: 0.12, clearProps: "filter" }, "-=0.6")
 
         // ── Achievements: cards rise in and each number counts from its
         // "before" value to its "after" value. The final value is what's in
@@ -46,7 +45,7 @@ export function CvView() {
           const counter = { v: Number(el.dataset.from) }
           gsap
             .timeline({ scrollTrigger: { trigger: card, start: "top 88%" }, delay: (i % 3) * 0.12 })
-            .from(card, { y: 50, opacity: 0, duration: 0.8, ease: "power3.out" })
+            .from(card, { y: 28, opacity: 0, duration: 0.8, ease: "power3.out" })
             .to(
               counter,
               {
@@ -65,12 +64,11 @@ export function CvView() {
             .from(card.querySelector(".cv-stat-bar"), { scaleX: 0, duration: 1.8, ease: "power2.out" }, 0)
         })
 
-        // ── Section titles: text rises from its mask, rule draws across.
+        // ── Section titles: the rule draws across; the text uses FocusText.
         gsap.utils.toArray<HTMLElement>(".cv-section-title").forEach((title) => {
           gsap
             .timeline({ scrollTrigger: { trigger: title, start: "top 85%" } })
-            .from(title.querySelector(".cv-title-inner"), { yPercent: 110, duration: 0.9, ease: "power4.out" })
-            .from(title.querySelector(".cv-title-line"), { scaleX: 0, duration: 1.2, ease: "power3.inOut" }, "<0.1")
+            .from(title.querySelector(".cv-title-line"), { scaleX: 0, duration: 1.2, ease: "power3.inOut" })
         })
 
         // ── Timeline: the rail fills with scroll, each dot ignites as it's reached.
@@ -93,28 +91,19 @@ export function CvView() {
           })
           gsap
             .timeline({ scrollTrigger: { trigger: role, start: "top 80%" } })
-            .from(role.querySelector(".cv-role-card"), { x: 80, opacity: 0, duration: 0.9, ease: "power3.out" })
-            .from(role.querySelectorAll(".cv-highlight"), { x: 30, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }, "-=0.5")
-            .from(role.querySelectorAll(".cv-chip"), { scale: 0, opacity: 0, duration: 0.4, stagger: 0.04, ease: "back.out(2)" }, "-=0.3")
+            .from(role.querySelector(".cv-role-card"), { y: 28, opacity: 0, duration: 0.9, ease: "power3.out" })
+            .from(role.querySelectorAll(".cv-highlight"), { y: 10, opacity: 0, filter: "blur(6px)", duration: 0.6, stagger: 0.08, ease: "power2.out", clearProps: "filter" }, "-=0.5")
+            .from(role.querySelectorAll(".cv-chip"), { opacity: 0, filter: "blur(4px)", duration: 0.4, stagger: 0.04, ease: "power2.out", clearProps: "filter" }, "-=0.3")
         })
 
         // ── Education / languages / CTA.
         gsap.from(".cv-edu-card", {
-          y: 60,
+          y: 28,
           opacity: 0,
-          rotateX: -20,
-          transformPerspective: 800,
           duration: 0.9,
           stagger: 0.15,
           ease: "power3.out",
           scrollTrigger: { trigger: ".cv-edu", start: "top 80%" },
-        })
-        gsap.from(".cv-cta-word", {
-          yPercent: 110,
-          duration: 1,
-          stagger: 0.06,
-          ease: "power4.out",
-          scrollTrigger: { trigger: ".cv-cta", start: "top 80%" },
         })
 
       })
@@ -186,7 +175,7 @@ export function CvView() {
           className="mt-6 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1]"
         >
           {name.split(" ").map((word) => (
-            <span key={word} aria-hidden="true" className="block overflow-hidden pb-2">
+            <span key={word} aria-hidden="true" className="block pb-2">
               {word.split("").map((char, i) => (
                 <span key={i} className="cv-char inline-block">
                   {char}
@@ -227,9 +216,7 @@ export function CvView() {
 
       {/* ── Key achievements ──────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 py-24" aria-labelledby="cv-achievements">
-        <SectionTitle index="01">
-          <span id="cv-achievements">{t("cv.achievements")}</span>
-        </SectionTitle>
+        <SectionTitle index="01" id="cv-achievements" text={t("cv.achievements")} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ACHIEVEMENTS.map((a) => (
             <li
@@ -260,9 +247,7 @@ export function CvView() {
 
       {/* ── Experience timeline ───────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 py-24 overflow-x-clip" aria-labelledby="cv-experience">
-        <SectionTitle index="02">
-          <span id="cv-experience">{t("cv.experience")}</span>
-        </SectionTitle>
+        <SectionTitle index="02" id="cv-experience" text={t("cv.experience")} />
 
         <ol className="cv-timeline relative space-y-16 md:space-y-24 pl-10 md:pl-16">
           {/* Rail */}
@@ -322,7 +307,7 @@ export function CvView() {
       {/* ── Selected work: horizontal pinned scroll ───────────── */}
       <section className="cv-work relative overflow-hidden py-24 md:py-0 md:h-screen md:flex md:flex-col md:justify-center print:hidden">
         <div className="mx-auto w-full max-w-6xl px-4">
-          <SectionTitle index="03">{t("cv.work")}</SectionTitle>
+          <SectionTitle index="03" text={t("cv.work")} />
         </div>
         <div className="cv-work-track flex gap-6 md:gap-10 px-4 md:px-[max(1rem,calc((100vw-72rem)/2+1rem))] overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-4 [perspective:1200px]">
           {WORK.map((w) => {
@@ -341,7 +326,7 @@ export function CvView() {
                     alt={w.title}
                     fill
                     sizes="(max-width: 768px) 80vw, 38vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   <span className="absolute left-3 top-3 rounded-tag bg-black/50 px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-white backdrop-blur">
@@ -370,9 +355,7 @@ export function CvView() {
       {/* ── Skills marquee ────────────────────────────────────── */}
       <section className="py-24 overflow-hidden" aria-labelledby="cv-skills">
         <div className="mx-auto max-w-6xl px-4">
-          <SectionTitle index="04">
-            <span id="cv-skills">{t("cv.skills")}</span>
-          </SectionTitle>
+          <SectionTitle index="04" id="cv-skills" text={t("cv.skills")} />
         </div>
         <SkillsMarquee skills={SKILLS} />
       </section>
@@ -410,18 +393,10 @@ export function CvView() {
 
       {/* ── CTA ───────────────────────────────────────────────── */}
       <section className="cv-cta mx-auto max-w-6xl px-4 pt-12 pb-32 text-center print:hidden">
-        <h2
-          aria-label={t("cv.ctaTitle")}
+        <FocusText
+          text={t("cv.ctaTitle")}
           className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05]"
-        >
-          {t("cv.ctaTitle")
-            .split(" ")
-            .map((word, i) => (
-              <span key={`${word}-${i}`} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-2">
-                <span className="cv-cta-word inline-block">{word}&nbsp;</span>
-              </span>
-            ))}
-        </h2>
+        />
         <div className="mt-12 flex justify-center">
           <Magnetic strength={0.4}>
             <a

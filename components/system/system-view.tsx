@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { ArrowUpRight, Download, Play } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
@@ -37,7 +37,7 @@ const COPY = {
     cardTitle: "Project card",
     cardBody: "Inset media, underline-on-hover title, filling arrow badge.",
     motion: "Motion",
-    motionNote: "Easing curves used across the site. Press play to watch each one.",
+    motionNote: "Content comes into focus: blur, opacity and a short rise, 800ms with 120ms between related items. Nothing bounces. Press play to see it, and the curves behind it.",
     play: "Play",
     duration: "Durations",
     annotations: "Annotations",
@@ -71,7 +71,7 @@ const COPY = {
     cardTitle: "Tarjeta de proyecto",
     cardBody: "Imagen enmarcada, título con subrayado al hover y flecha que se rellena.",
     motion: "Motion",
-    motionNote: "Curvas de easing usadas en el sitio. Dale play para ver cada una.",
+    motionNote: "El contenido entra en foco: blur, opacidad y una subida corta, 800ms con 120ms entre elementos relacionados. Nada rebota. Dale play para verlo, junto con las curvas.",
     play: "Play",
     duration: "Duraciones",
     annotations: "Anotaciones",
@@ -112,7 +112,7 @@ const RADII = [
 const BUTTON_VARIANTS: ButtonVariant[] = ["primary", "ink", "secondary", "ghost"]
 const BUTTON_SIZES: ButtonSize[] = ["sm", "md", "lg"]
 
-const EASES = ["power3.out", "power4.out", "back.out(1.7)", "expo.inOut", "elastic.out(1, 0.4)"]
+const EASES = ["power2.out", "power3.out", "power4.out", "power3.inOut", "none"]
 const DURATIONS = [
   { label: "fast", s: 0.3 },
   { label: "base", s: 0.6 },
@@ -256,7 +256,7 @@ export function SystemView() {
           { strokeDashoffset: 1 },
           { strokeDashoffset: 0, duration: 1.4, ease: "power3.inOut", stagger: 0.12, delay: 0.3 },
         )
-        gsap.from(".sys-mark .drop", { y: -40, opacity: 0, duration: 1, ease: "bounce.out", delay: 1.1 })
+        gsap.from(".sys-mark .drop", { y: -40, opacity: 0, duration: 1, ease: "power3.out", delay: 1.1 })
 
         gsap.utils.toArray<HTMLElement>(".sys-section").forEach((section) => {
           const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 75%" } })
@@ -509,6 +509,15 @@ export function SystemView() {
           <Play className="h-4 w-4" aria-hidden="true" />
           {c.play}
         </button>
+        <p key={play} className="mb-8 font-display text-3xl leading-tight md:text-4xl">
+          {c.pangram.split(" ").map((word, i) => (
+            <Fragment key={i}>
+              <span className="enter-focus inline-block" style={{ animationDelay: `${i * 80}ms` }}>
+                {word}
+              </span>{" "}
+            </Fragment>
+          ))}
+        </p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {EASES.map((e) => (
             <EaseCurve key={e} ease={e} play={play} />

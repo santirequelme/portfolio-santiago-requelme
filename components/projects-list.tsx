@@ -6,8 +6,9 @@ import { useLanguage } from "@/contexts/language-context"
 import Link from "next/link"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { SectionMarker, SelectionOverlay } from "./tech/annotations"
+import { FocusText, Reveal } from "./motion/reveal"
 import { buttonClass } from "@/lib/ui"
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap"
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
 
 // Cards shown before "View more"; the rest stay behind the button.
 const FEATURED = 6
@@ -22,36 +23,8 @@ export function ProjectsList() {
     () => {
       const mm = gsap.matchMedia()
 
-      mm.add(MOTION_OK, () => {
-        // Header: title wipes up from a mask, subtitle follows.
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".projects-header", start: "top 80%" } })
-          .from(".projects-title", {
-            yPercent: 40,
-            clipPath: "inset(0% 0% 100% 0%)",
-            duration: 0.9,
-            ease: "power4.out",
-          })
-          .from(".projects-subtitle", { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, "-=0.5")
-
-        // Cards: revealed row by row as they enter the viewport.
-        gsap.set(".project-card", { opacity: 0, y: 60, scale: 0.96 })
-        ScrollTrigger.batch(".project-card", {
-          start: "top 88%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.12,
-              clearProps: "transform",
-            }),
-        })
-
-        // Images drift inside their frame while scrolling.
+      // Images drift inside their frame while scrolling. Phones skip it.
+      mm.add(`(min-width: 768px) and ${MOTION_OK}`, () => {
         gsap.utils.toArray<HTMLElement>(".project-image").forEach((img) => {
           gsap.fromTo(
             img,
@@ -176,20 +149,11 @@ export function ProjectsList() {
         />
 
         {/* Section Header */}
-        <div className="projects-header text-center mb-20">
-          <div>
-            <h2 className="projects-title font-display text-5xl md:text-6xl font-bold tracking-tight mb-6">
-              <span className="inline-block">
-                {t("projects.title")}
-              </span>
-            </h2>
-          </div>
-
-          <div className="projects-subtitle">
-            <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
-              {t("projects.subtitle")}
-            </p>
-          </div>
+        <div className="text-center mb-20">
+          <FocusText text={t("projects.title")} className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-6" />
+          <Reveal as="p" index={1} exit className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
+            {t("projects.subtitle")}
+          </Reveal>
         </div>
 
         {/* Projects Grid */}
@@ -198,24 +162,18 @@ export function ProjectsList() {
             // Static pages in /public (like the Smartband landing) open in a new tab, as they are not app routes.
             const isInternal = project.url.startsWith("/") && !project.url.endsWith(".html")
             return (
-            <div
-              key={project.url}
-              className={
-                index < FEATURED
-                  ? "project-card"
-                  : "project-card animate-in fade-in slide-in-from-bottom-6 duration-500 ease-out fill-mode-both motion-reduce:animate-none"
-              }
-            >
+            <Reveal key={project.url} variant="plate" index={index % 3} className="project-card">
               <Link
                 href={project.url}
                 target={isInternal ? undefined : "_blank"}
                 rel={isInternal ? undefined : "noopener noreferrer"}
-                className="project-link group relative flex h-full flex-col rounded-card border border-border bg-card/80 p-1.5 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-transparent hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                className="project-link group relative flex h-full flex-col rounded-card border border-border bg-card/90 p-1.5 transition-[transform,border-color,box-shadow,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-transparent hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 <SelectionOverlay />
 
                 {/* Image, inset inside the card */}
                 <div className="project-media relative aspect-video overflow-hidden rounded-inner bg-secondary">
+                  <Reveal variant="aperture" index={(index % 3) + 1} className="absolute inset-0">
                   <div className="project-image absolute -inset-y-[8%] inset-x-0">
                     <Image
                       src={project.image}
@@ -223,14 +181,15 @@ export function ProjectsList() {
                       fill
                       loading={index < 3 ? "eager" : "lazy"}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                     />
                   </div>
+                  </Reveal>
                 </div>
 
                 {/* Text */}
                 <div className="flex flex-grow flex-col px-4 pb-4 pt-5">
-                  <div className="flex items-start justify-between gap-4">
+                  <Reveal index={(index % 3) + 1} className="flex items-start justify-between gap-4">
                     <h3 className="flex-1 text-lg font-semibold leading-snug text-foreground">
                       <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[length:100%_1.5px]">
                         {project.title}
@@ -239,16 +198,18 @@ export function ProjectsList() {
 
                     <span className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-control border border-border text-foreground/80 transition-colors duration-500 group-hover:border-primary group-hover:text-primary-foreground">
                       <span className="absolute inset-0 scale-0 bg-[image:var(--gradient-action)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100" />
-                      <ArrowUpRight className="relative h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45" />
+                      {/* The arrow leaves through the corner while the next one arrives */}
+                      <ArrowUpRight aria-hidden="true" className="absolute h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-6 group-hover:translate-x-6" />
+                      <ArrowUpRight aria-hidden="true" className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
                     </span>
-                  </div>
+                  </Reveal>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+                  <Reveal as="p" index={(index % 3) + 2} className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">
                     {project.description}
-                  </p>
+                  </Reveal>
                 </div>
               </Link>
-            </div>
+            </Reveal>
             )
           })}
         </div>

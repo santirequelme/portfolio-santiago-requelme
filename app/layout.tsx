@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { GeistPixelSquare } from "geist/font/pixel"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import { MotionProvider } from "@/components/motion/motion-provider"
 import { LanguageProvider } from "@/contexts/language-context"
 import { SkipLink } from "@/components/skip-link"
 
@@ -93,6 +94,13 @@ const themeScript = `
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     }
+    // Reveals start hidden only when motion is welcome and the script that
+    // shows them is alive; if it never starts, everything stays visible.
+    if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const root = document.documentElement;
+      root.classList.add('reveals');
+      setTimeout(function() { if (!root.dataset.reveals) root.classList.remove('reveals'); }, 4000);
+    }
   })();
 `
 
@@ -109,8 +117,10 @@ export default function RootLayout({
       </head>
       <body className={`${geist.variable} ${geistMono.variable} ${GeistPixelSquare.variable} font-sans antialiased`}>
         <LanguageProvider>
-          <SkipLink />
-          {children}
+          <MotionProvider>
+            <SkipLink />
+            {children}
+          </MotionProvider>
           <Analytics />
         </LanguageProvider>
       </body>
