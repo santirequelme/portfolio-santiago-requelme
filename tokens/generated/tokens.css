@@ -6,8 +6,8 @@
   --ds-color-surface: #1b1c21; /** Card background */
   --ds-color-text: #f2f2f4; /** Primary text on surface */
   --ds-color-muted: #a0a0ab; /** Secondary text: card body, hints, placeholders */
-  --ds-color-primary: #e23a0d; /** Brand accent: buttons, links, focus */
-  --ds-color-on-primary: #000000; /** Text on primary, picked for contrast */
+  --ds-color-primary: #d01468; /** Brand accent: buttons, links, focus */
+  --ds-color-on-primary: #ffffff; /** Text on primary, picked for contrast */
   --ds-color-border: #2e3037; /** Decorative hairlines and outlined cards */
   --ds-color-control-border: #6b6e78; /** Boundary of form fields, at least 3:1 against surface */
   --ds-radius-card: 0.5rem;

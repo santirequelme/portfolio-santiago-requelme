@@ -339,7 +339,7 @@ export function AccentPicker({
           {isPreset && (
             <span
               aria-hidden="true"
-              className="absolute inset-1 rounded-[4px] [background:conic-gradient(#E23A0D,#F5B700,#16A361,#2F7CF6,#7C5CFC,#E23A0D)]"
+              className="absolute inset-1 rounded-[4px] [background:conic-gradient(#D01468,#F5B700,#16A361,#2F7CF6,#7C5CFC,#D01468)]"
             />
           )}
           <input

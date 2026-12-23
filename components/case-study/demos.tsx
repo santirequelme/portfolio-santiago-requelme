@@ -270,7 +270,7 @@ function ResponsiveDemo({ lang }: { lang: Lang }) {
             onClick={() => setView(id)}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              view === id ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground",
+              view === id ? "bg-primary/[0.08] text-primary" : "text-muted-foreground hover:text-foreground",
             )}
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />

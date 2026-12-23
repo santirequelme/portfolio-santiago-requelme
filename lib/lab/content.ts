@@ -45,7 +45,7 @@ export function Button(props: any) {
   return (
     <div
       className={\`btn \${props.primary ? "btn-primary" : ""} \${props.small ? "btn-sm" : ""}\`}
-      style={{ background: props.primary ? "#E23A0D" : "#fff", borderRadius: 8 }}
+      style={{ background: props.primary ? "#D01468" : "#fff", borderRadius: 8 }}
       onClick={props.onClick}
     >
       {props.loading ? <Spinner /> : props.children}

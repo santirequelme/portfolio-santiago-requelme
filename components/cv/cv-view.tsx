@@ -251,7 +251,7 @@ export function CvView() {
               <p className="mt-4 text-sm md:text-base text-muted-foreground leading-relaxed">{a.label[language]}</p>
               <span
                 aria-hidden="true"
-                className="cv-stat-bar absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary"
+                className="cv-stat-bar absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[image:var(--gradient-brand)]"
               />
             </li>
           ))}
@@ -269,14 +269,14 @@ export function CvView() {
           <span aria-hidden="true" className="absolute left-3 md:left-5 top-2 bottom-2 w-px bg-border/60" />
           <span
             aria-hidden="true"
-            className="cv-rail-fill absolute left-3 md:left-5 top-2 bottom-2 w-px origin-top bg-primary"
+            className="cv-rail-fill absolute left-3 md:left-5 top-2 bottom-2 w-px origin-top bg-[linear-gradient(var(--brand-1),var(--brand-2),var(--brand-3))]"
           />
 
           {ROLES.map((role) => (
             <li key={role.company} className="cv-role group relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-10 md:-left-16 top-2 ml-[5px] md:ml-[13px] h-3.5 w-3.5 rotate-45 rounded-[2px] border-2 border-border bg-background transition-all duration-500 group-[.is-active]:border-primary group-[.is-active]:bg-primary group-[.is-active]:shadow-[0_0_0_6px_oklch(0.68_0.2_38/0.2),0_0_24px_oklch(0.68_0.2_38/0.6)]"
+                className="absolute -left-10 md:-left-16 top-2 ml-[5px] md:ml-[13px] h-3.5 w-3.5 rotate-45 rounded-[2px] border-2 border-border bg-background transition-all duration-500 group-[.is-active]:border-primary group-[.is-active]:bg-primary group-[.is-active]:shadow-[0_0_0_6px_color-mix(in_srgb,var(--primary)_20%,transparent),0_0_24px_color-mix(in_srgb,var(--primary)_60%,transparent)]"
               />
               <article className="cv-role-card rounded-card border border-border bg-card/70 p-6 md:p-10 backdrop-blur-sm transition-colors duration-500 group-[.is-active]:border-primary/30">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -362,7 +362,7 @@ export function CvView() {
         <div className="mx-auto mt-10 hidden md:flex w-full max-w-6xl items-center gap-4 px-4">
           <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("cv.workHint")}</span>
           <span className="relative h-px flex-1 bg-border/60">
-            <span className="cv-work-progress absolute inset-0 origin-left scale-x-0 bg-primary" />
+            <span className="cv-work-progress absolute inset-0 origin-left scale-x-0 bg-[image:var(--gradient-brand)]" />
           </span>
         </div>
       </section>
