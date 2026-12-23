@@ -262,7 +262,7 @@ export function CvView() {
           />
 
           {ROLES.map((role) => (
-            <li key={role.company} className="cv-role group relative">
+            <li key={role.company} id={role.id && `role-${role.id}`} className="cv-role group relative scroll-mt-32">
               <span
                 aria-hidden="true"
                 className="absolute -left-10 md:-left-16 top-2 ml-[5px] md:ml-[13px] h-3.5 w-3.5 rotate-45 rounded-[2px] border-2 border-border bg-background transition-all duration-500 group-[.is-active]:border-primary group-[.is-active]:bg-primary group-[.is-active]:shadow-[0_0_0_6px_color-mix(in_srgb,var(--primary)_20%,transparent),0_0_24px_color-mix(in_srgb,var(--primary)_60%,transparent)]"

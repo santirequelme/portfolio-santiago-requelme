@@ -4,6 +4,8 @@ type Lang = "en" | "es"
 type Localized = Record<Lang, string>
 
 export interface Role {
+  /** Anchor on the CV page (#role-<id>) for the roles the home links to. */
+  id?: string
   company: string
   url?: string
   period: Localized
@@ -39,6 +41,7 @@ export const ACHIEVEMENTS: Achievement[] = [
 
 export const ROLES: Role[] = [
   {
+    id: "wellbeinn",
     company: "Wellbeinn",
     period: { en: "May 2026 - Present", es: "May 2026 - Actualidad" },
     meta: { en: "Full-time · Spain · Remote", es: "Jornada completa · España · Remoto" },
@@ -66,6 +69,7 @@ export const ROLES: Role[] = [
     stack: ["Figma", "Design Systems", "GSAP", "HTML", "CSS", "JavaScript", "Claude Code"],
   },
   {
+    id: "jobbex",
     company: "Jobbex IT",
     period: { en: "Mar 2026 - Sep 2026", es: "Mar 2026 - Sep 2026" },
     meta: { en: "Freelance · Portugal · Remote", es: "Freelance · Portugal · Remoto" },
@@ -87,6 +91,7 @@ export const ROLES: Role[] = [
     stack: ["Angular", "TypeScript", "SCSS", "Tailwind", "Figma", "WCAG"],
   },
   {
+    id: "riu",
     company: "RIU Hotels · Mindata",
     url: "https://www.riu.com",
     period: { en: "2023 - Feb 2026", es: "2023 - Feb 2026" },

@@ -1,9 +1,12 @@
 "use client"
 
-import React, { useRef } from "react"
+import { useRef } from "react"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { useLanguage } from "@/contexts/language-context"
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
+import { ROLES } from "@/lib/cv"
+import { ArrowBadge } from "./motion/arrow-badge"
 import { Magnetic } from "./motion/magnetic"
 import { EmailButton } from "./email-button"
 import { SectionMarker } from "./tech/annotations"
@@ -11,57 +14,52 @@ import { Ecosystem } from "./tech/ecosystem"
 import { FocusText, Reveal } from "./motion/reveal"
 import { focusSwap } from "@/lib/motion"
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-interface StoryCardProps {
-  title: string
-  content: string
-}
+// Where the About claims come from: company and dates are read from the CV data.
+const PROOF = [
+  { role: "wellbeinn", href: "/work/wellbeinn-mate-app", link: "about.linkCase" },
+  { role: "riu", href: "/cv#role-riu", link: "about.linkCv" },
+  { role: "jobbex", href: "/cv#role-jobbex", link: "about.linkCv" },
+]
 
 // ─── Sub-components at module level - never recreated on parent render ─────────
 
-function StoryCard({ title, content }: StoryCardProps) {
+function ProofRow({ role, href, link }: (typeof PROOF)[number]) {
+  const { t, language } = useLanguage()
+  const job = ROLES.find((r) => r.id === role)
+  if (!job) return null
+
   return (
-    <article className="story-card relative rounded-card bg-card/60 border border-border overflow-hidden">
-      {/* Progress rail - grows with scroll, highlighted on hover */}
-      <div className="story-rail absolute left-0 top-0 bottom-0 w-[2px] origin-top bg-[linear-gradient(var(--brand-1),var(--brand-2),var(--brand-3))]" />
-
-      <div className="px-6 md:px-8 py-8">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.h3
-            key={title}
-            {...focusSwap}
-            className="text-xl md:text-2xl font-semibold mb-4 text-foreground"
-          >
-            {title}
-          </motion.h3>
-        </AnimatePresence>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={content}
-            {...focusSwap}
-            className="text-muted-foreground text-base md:text-lg leading-relaxed"
-          >
-            {content}
-          </motion.p>
-        </AnimatePresence>
-      </div>
-    </article>
+    <Link
+      href={href}
+      className="hover-host block rounded-control py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-8"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={language}
+          {...focusSwap}
+          className="grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-3 md:grid-cols-[13rem_1fr_auto] md:gap-x-10"
+        >
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            <span className="block font-medium text-foreground">{job.company}</span>
+            {job.period[language]}
+          </p>
+          <div className="col-span-2 row-start-2 max-w-2xl md:col-span-1 md:row-start-auto">
+            <h3 className="text-xl font-semibold text-foreground md:text-2xl">
+              <span className="hover-line">{t(`about.${role}.title`)}</span>
+            </h3>
+            <p className="mt-2 text-pretty leading-relaxed text-muted-foreground md:text-lg">{t(`about.${role}.content`)}</p>
+          </div>
+          <span className="flex items-center gap-3 text-sm text-muted-foreground">
+            {t(link)}
+            <ArrowBadge />
+          </span>
+        </motion.div>
+      </AnimatePresence>
+    </Link>
   )
 }
 
-function AboutMe({
-  marker,
-  title,
-  intro,
-  sections,
-}: {
-  marker: string
-  title: string
-  intro: string
-  sections: { title: string; content: string }[]
-}) {
+function AboutMe({ marker, title, intro, path }: { marker: string; title: string; intro: string; path: string }) {
   const introRef = useRef<HTMLParagraphElement>(null)
 
   // Intro words light up one by one as the paragraph scrolls through the
@@ -96,22 +94,25 @@ function AboutMe({
       <SectionMarker index="03" label={marker} />
       <div>
         <FocusText text={title} className="font-display text-4xl md:text-5xl font-bold mb-6" />
-        <p ref={introRef} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+        <p ref={introRef} className="max-w-3xl text-xl leading-relaxed text-foreground md:text-2xl">
           {intro.split(" ").map((word, i) => (
             <span key={`${word}-${i}`} className="intro-word">
               {word}{" "}
             </span>
           ))}
         </p>
+        <Reveal as="p" className="mt-5 max-w-2xl text-pretty leading-relaxed text-muted-foreground md:text-lg">
+          {path}
+        </Reveal>
       </div>
 
-      <div className="space-y-6">
-        {sections.map((section, i) => (
-          <Reveal key={i} variant="plate">
-            <StoryCard title={section.title} content={section.content} />
+      <ul className="divide-y divide-border border-y border-border">
+        {PROOF.map((row) => (
+          <Reveal key={row.role} as="li" variant="plate">
+            <ProofRow {...row} />
           </Reveal>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
@@ -130,46 +131,16 @@ function CTAButton({ label }: { label: string }) {
 
 export function ContentSections() {
   const { t } = useLanguage()
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(MOTION_OK, () => {
-        // Each story's rail fills while scrolling past.
-        gsap.utils.toArray<HTMLElement>(".story-card").forEach((card) => {
-          gsap.fromTo(
-            card.querySelector(".story-rail"),
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: "none",
-              scrollTrigger: { trigger: card, start: "top 80%", end: "bottom 50%", scrub: true },
-            },
-          )
-        })
-
-      })
-      return () => mm.revert()
-    },
-    { scope: sectionRef },
-  )
-
-  const sections = [
-    { title: t("about.problemSolver.title"), content: t("about.problemSolver.content") },
-    { title: t("about.changeMaker.title"), content: t("about.changeMaker.content") },
-    { title: t("about.designChampion.title"), content: t("about.designChampion.content") },
-  ]
 
   return (
-    <section ref={sectionRef} className="relative overflow-x-clip py-24 px-4">
+    <section className="relative overflow-x-clip py-24 px-4">
       <div className="mx-auto max-w-6xl space-y-32">
         <Ecosystem />
         <AboutMe
           marker={t("nav.about")}
           title={t("about.title")}
           intro={t("about.intro")}
-          sections={sections}
+          path={t("about.path")}
         />
         <CTAButton label={t("about.workWithMe")} />
       </div>
