@@ -179,7 +179,7 @@ function ToolCall({ copy, index, step }: { copy: Copy; index: number; step: Retu
             {step.source && (
               <span>
                 {copy.excerpt}{" "}
-                <a href={step.source} target="_blank" rel="noreferrer" className="text-foreground underline-offset-4 hover:underline">
+                <a href={step.source} target="_blank" rel="noreferrer" className="hover-line text-foreground">
                   {step.source}
                 </a>
               </span>

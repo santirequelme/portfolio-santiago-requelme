@@ -1,10 +1,9 @@
 "use client"
 
-import { useRef } from "react"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
-import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
+import { FocusText, Reveal } from "@/components/motion/reveal"
 import { LAB_COPY } from "@/lib/lab/content"
 import { DEFAULT_CONFIG, SAMPLE, resolveTokens } from "@/lib/lab/playground"
 import { buttonClass, chipClass } from "@/lib/ui"
@@ -21,42 +20,22 @@ const SNIPPET = `<Button variant="primary" size="md">
 export function LabTeaser() {
   const { language } = useLanguage()
   const c = LAB_COPY[language].teaser
-  const ref = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(MOTION_OK, () => {
-        gsap.from(".lab-teaser-panel", {
-          opacity: 0,
-          y: 32,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ref.current, start: "top 80%" },
-        })
-      })
-      return () => mm.revert()
-    },
-    { scope: ref },
-  )
 
   return (
-    <section ref={ref} aria-labelledby="lab-teaser-title" className="relative px-4 py-16 md:py-24">
+    <section aria-labelledby="lab-teaser-title" className="relative px-4 py-16 md:py-24">
       <div className="relative mx-auto max-w-7xl">
         <CornerMarks />
-        <div className="lab-teaser-panel dark lab-scope grid gap-8 overflow-hidden rounded-panel border border-border bg-background p-6 text-foreground md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:p-10">
+        <Reveal variant="plate" className="dark lab-scope grid gap-8 overflow-hidden rounded-panel border border-border bg-background p-6 text-foreground md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:p-10">
           <div>
             <span className={chipClass}>
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--lab-violet)]" />
               {c.marker}
             </span>
-            <h2 id="lab-teaser-title" className="mt-5 font-display text-3xl leading-[1.05] md:text-4xl">
-              {c.title}
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{c.body}</p>
+            <FocusText id="lab-teaser-title" text={c.title} exit={false} className="mt-5 font-display text-3xl leading-[1.05] md:text-4xl" />
+            <Reveal as="p" index={3} className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{c.body}</Reveal>
             <Link href="/lab" className={buttonClass("primary", "md", "mt-6")}>
               {c.cta}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -71,7 +50,7 @@ export function LabTeaser() {
               <CodeLines code={SNIPPET} />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

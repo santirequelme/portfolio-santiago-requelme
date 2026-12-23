@@ -19,10 +19,10 @@ export function Principles({ copy }: { copy: LabCopy["principles"] }) {
           <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
           <a
             href={p.link.href}
-            className="group inline-flex w-fit items-center gap-1 rounded-tag text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="hover-host inline-flex w-fit items-center gap-1 rounded-tag text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {p.link.label}
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            <span className="hover-line">{p.link.label}</span>
+            <ArrowUpRight className="btn-fly h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </li>
       ))}

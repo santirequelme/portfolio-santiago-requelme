@@ -71,10 +71,10 @@ export function SkillsMarquee({ skills, className }: { skills: string[]; classNa
             {[...row, ...row].map((s, j) => (
               <span
                 key={`${s}-${j}`}
-                className={`mx-2 whitespace-nowrap rounded-control border px-6 py-3 font-display text-2xl md:text-4xl font-bold transition-colors ${
+                className={`mx-2 whitespace-nowrap rounded-control border px-6 py-3 font-display text-2xl md:text-4xl font-bold ${
                   (j + i) % 3 === 0
                     ? "border-primary/40 bg-primary/10 text-primary"
-                    : "border-border bg-card/70 text-foreground/80 hover:text-primary"
+                    : "border-border bg-card/70 text-foreground/80"
                 }`}
               >
                 {s}

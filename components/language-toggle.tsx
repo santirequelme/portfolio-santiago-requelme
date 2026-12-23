@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { EASE_FOCUS } from "@/lib/motion"
 import { useLanguage } from "@/contexts/language-context"
 
 export function LanguageToggle() {
@@ -15,16 +16,15 @@ export function LanguageToggle() {
           x: language === "en" ? 2 : "calc(100% + 2px)",
         }}
         transition={{
-          type: "spring",
-          stiffness: 400,
-          damping: 30,
+          duration: 0.4,
+          ease: EASE_FOCUS,
         }}
       />
 
       <button
         onClick={() => setLanguage("en")}
         className={`relative z-10 px-2.5 py-1 font-mono text-[11px] font-medium transition-colors duration-300 ${
-          language === "en" ? "text-primary" : "text-muted-foreground"
+          language === "en" ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
         aria-label="Switch to English"
       >
@@ -34,7 +34,7 @@ export function LanguageToggle() {
       <button
         onClick={() => setLanguage("es")}
         className={`relative z-10 px-2.5 py-1 font-mono text-[11px] font-medium transition-colors duration-300 ${
-          language === "es" ? "text-primary" : "text-muted-foreground"
+          language === "es" ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
         aria-label="Cambiar a Español"
       >

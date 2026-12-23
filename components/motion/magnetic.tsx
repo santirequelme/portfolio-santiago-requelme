@@ -10,7 +10,7 @@ interface MagneticProps {
   className?: string
 }
 
-// Pulls its child towards the cursor while hovered and springs back on leave.
+// Pulls its child towards the cursor while hovered and settles back on leave.
 export function Magnetic({ children, strength = 0.35, className = "inline-block" }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -30,7 +30,7 @@ export function Magnetic({ children, strength = 0.35, className = "inline-block"
           yTo((e.clientY - (rect.top + rect.height / 2)) * strength)
         }
         const onLeave = () => {
-          gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.4)", overwrite: true })
+          gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "power3.out", overwrite: true })
         }
 
         el.addEventListener("pointermove", onMove)

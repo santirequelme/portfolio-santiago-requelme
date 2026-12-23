@@ -2,10 +2,10 @@
 // chip on the site speaks the same visual language.
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium select-none " +
-  "transition-[background-color,border-color,color,box-shadow,transform,filter] duration-200 ease-out " +
+  "btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium select-none " +
+  "transition-[background-color,border-color,color,box-shadow,transform,scale] duration-200 ease-out " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
-  "active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+  "active:scale-[0.97] active:duration-75 disabled:pointer-events-none disabled:opacity-50"
 
 const sizes = {
   sm: "h-8 px-3 text-[13px]",
@@ -14,18 +14,19 @@ const sizes = {
 }
 
 const variants = {
-  // Brand gradient with a hairline top highlight; deepens and lifts its shadow on hover.
+  // Hover is shared by every variant: a light under the pointer (.btn in globals.css).
+  // Brand gradient with a hairline top highlight.
   // bg-primary stays underneath as the fallback.
   primary:
     "bg-primary bg-[image:var(--gradient-action)] text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.12)] " +
-    "hover:brightness-95 dark:hover:brightness-105 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--primary)]",
+    "btn-primary",
   // Ink on paper: the neutral counterpart to primary.
   ink:
-    "bg-foreground text-background shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:bg-foreground/85",
-  // Hairline border on a surface; border darkens on hover.
+    "btn-ink bg-foreground text-background shadow-[0_1px_2px_rgb(0_0_0/0.12)]",
+  // Hairline border on a surface.
   secondary:
-    "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:border-foreground/25 hover:bg-secondary",
-  ghost: "text-foreground/75 hover:bg-foreground/[0.05] hover:text-foreground",
+    "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:border-foreground/25",
+  ghost: "text-foreground/75 hover:text-foreground",
 }
 
 export type ButtonVariant = keyof typeof variants

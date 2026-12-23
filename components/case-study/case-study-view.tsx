@@ -6,9 +6,11 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies"
 import { CaseStudyDemo } from "./demos"
+import { EmailButton } from "@/components/email-button"
+import { FocusText, Reveal } from "@/components/motion/reveal"
 import { buttonClass, chipClass } from "@/lib/ui"
 
-const enter = "animate-in fade-in slide-in-from-bottom-6 duration-700 ease-out fill-mode-both motion-reduce:animate-none"
+const enter = "enter-focus"
 
 export function CaseStudyView({ slug }: { slug: string }) {
   const { language, t } = useLanguage()
@@ -26,10 +28,10 @@ export function CaseStudyView({ slug }: { slug: string }) {
     <article className="relative z-10 mx-auto max-w-5xl px-4 pt-28 md:pt-40 pb-24">
       <Link
         href="/#projectList"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded"
+        className="hover-host inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {t("case.back")}
+        <ArrowLeft data-fly="left" className="btn-fly h-4 w-4" aria-hidden="true" />
+        <span className="hover-line">{t("case.back")}</span>
       </Link>
 
       <header className={`${enter} mt-8`}>
@@ -53,10 +55,10 @@ export function CaseStudyView({ slug }: { slug: string }) {
             href={study.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClass("secondary", "md", "group mt-8")}
+            className={buttonClass("secondary", "md", "mt-8")}
           >
             {t("case.live")}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
           </a>
         )}
 
@@ -72,66 +74,65 @@ export function CaseStudyView({ slug }: { slug: string }) {
         </div>
       </header>
 
-      <div className={`${enter} delay-150 mt-14 overflow-hidden rounded-card border border-border`}>
+      <div className={`${enter} delay-300 mt-14 overflow-hidden rounded-card border border-border`}>
         <Image src={study.cover} alt="" width={1200} height={675} priority className="h-auto w-full" />
       </div>
 
       <section className="mt-20 grid gap-6 md:grid-cols-[1fr_2fr]">
-        <h2 className="font-display text-2xl md:text-3xl font-bold">{c.challenge.title}</h2>
-        <p className="text-base md:text-lg text-muted-foreground leading-relaxed">{c.challenge.body}</p>
+        <FocusText text={c.challenge.title} className="font-display text-2xl md:text-3xl font-bold" />
+        <Reveal as="p" index={2} className="text-base md:text-lg text-muted-foreground leading-relaxed">{c.challenge.body}</Reveal>
       </section>
 
       <section className="mt-20">
-        <h2 className="font-display text-2xl md:text-3xl font-bold">{c.built.title}</h2>
+        <FocusText text={c.built.title} className="font-display text-2xl md:text-3xl font-bold" />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {c.built.items.map((item) => (
-            <div key={item.title} className="rounded-card border border-border bg-card/70 p-6">
+          {c.built.items.map((item, i) => (
+            <Reveal key={item.title} variant="plate" index={i % 2} className="rounded-card border border-border bg-card/70 p-6">
               <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
               <p className="mt-2 text-sm md:text-base text-muted-foreground leading-relaxed">{item.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-20">
-        <h2 className="font-display text-2xl md:text-3xl font-bold">{c.decisions.title}</h2>
+        <FocusText text={c.decisions.title} className="font-display text-2xl md:text-3xl font-bold" />
         <ol className="mt-8 space-y-6">
           {c.decisions.items.map((item, i) => (
-            <li
+            <Reveal
+              as="li"
+              variant="plate"
               key={item.title}
               className="grid grid-cols-1 gap-6 rounded-card border border-border bg-card/70 p-6 md:p-8 lg:grid-cols-2 lg:items-start [&>*]:min-w-0"
             >
-              <div>
+              <Reveal index={1}>
                 <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-xl md:text-2xl font-semibold text-foreground">{item.title}</h3>
                 <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">{item.body}</p>
-              </div>
+              </Reveal>
               {item.demo && <CaseStudyDemo id={item.demo} />}
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>
 
       <section className="mt-20 rounded-panel border border-border bg-card/70 p-6 md:p-10">
-        <h2 className="font-display text-2xl md:text-3xl font-bold">{c.outcome.title}</h2>
+        <FocusText text={c.outcome.title} className="font-display text-2xl md:text-3xl font-bold" />
         <p className="mt-4 max-w-3xl text-base md:text-lg text-muted-foreground leading-relaxed">{c.outcome.body}</p>
       </section>
 
       <nav className="mt-16 flex flex-col gap-4 border-t border-border/40 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href={next.href}
-          className="group inline-flex flex-col rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="hover-host inline-flex flex-col rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
           <span className="text-xs uppercase tracking-wider text-muted-foreground">{t("case.next")}</span>
-          <span className="mt-1 inline-flex items-center gap-1 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
-            {next.title}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          <span className="mt-1 inline-flex items-center gap-1 text-lg font-semibold text-foreground">
+            <span className="hover-line">{next.title}</span>
+            <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
           </span>
         </Link>
-        <a href="mailto:santireke37@gmail.com" className={buttonClass("primary", "lg")}
-        >
-          {t("about.workWithMe")}
-        </a>
+        <EmailButton>{t("about.workWithMe")}</EmailButton>
       </nav>
     </article>
   )

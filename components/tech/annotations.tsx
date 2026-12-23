@@ -177,25 +177,15 @@ export function SectionMarker({
 }
 
 /**
- * Figma-style selection: outline, four handles and a W × H badge. Shown when
- * an ancestor with the `group` class is hovered or focused.
+ * Focus corners and a W × H badge that close in when the clickable card around
+ * them (.hover-host) is hovered or focused.
  */
 export function SelectionOverlay({ className }: { className?: string }) {
   const [ref, size] = useParentSize<HTMLSpanElement>()
 
   return (
-    <span
-      ref={ref}
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute -inset-px z-30 rounded-[inherit] border border-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100",
-        className,
-      )}
-    >
-      {["-left-[4px] -top-[4px]", "-right-[4px] -top-[4px]", "-bottom-[4px] -left-[4px]", "-bottom-[4px] -right-[4px]"].map((pos) => (
-        <span key={pos} className={cn("absolute h-[7px] w-[7px] border border-primary bg-background", pos)} />
-      ))}
-      <span className="absolute -bottom-[11px] left-1/2 -translate-x-1/2 translate-y-1/2 whitespace-nowrap rounded-[3px] bg-primary px-1.5 py-[3px] font-mono text-[10px] leading-none text-primary-foreground">
+    <span ref={ref} aria-hidden="true" className={cn("card-focus", className)}>
+      <span className="card-focus-size rounded-[3px] bg-primary px-1.5 py-[3px] font-mono text-[10px] leading-none text-primary-foreground">
         {size.w} × {size.h}
       </span>
     </span>

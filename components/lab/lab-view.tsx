@@ -10,6 +10,7 @@ import { DEFAULT_CONFIG, type PlaygroundConfig } from "@/lib/lab/playground"
 import { STACKS_COPY } from "@/lib/lab/stacks-copy"
 import type { Savings } from "@/lib/lab/savings"
 import type { RulesEntry } from "@/lib/registry"
+import { EmailButton } from "@/components/email-button"
 import { buttonClass, chipClass } from "@/lib/ui"
 import { CornerMarks, SectionMarker } from "@/components/tech/annotations"
 import { AiSection } from "./ai-section"
@@ -83,7 +84,7 @@ export function LabView({ rules, savings }: { rules: RulesEntry; savings: Saving
           <div className="lab-hero-fade mt-8 flex flex-wrap items-center gap-4">
             <a href="#stacks" className={buttonClass("primary", "lg")}>
               {c.hero.cta}
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              <ArrowDown data-fly="down" className="btn-fly h-4 w-4" aria-hidden="true" />
             </a>
             <p className="max-w-xs font-mono text-[11px] leading-relaxed text-muted-foreground">{c.hero.note}</p>
           </div>
@@ -201,18 +202,18 @@ function Closing({ copy }: { copy: (typeof LAB_COPY)["en"]["closing"] }) {
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.body}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href={`mailto:santireke37@gmail.com?subject=${encodeURIComponent(copy.subject)}`} className={buttonClass("primary", "lg")}>
+          <EmailButton subject={copy.subject}>
             <Mail className="h-4 w-4" aria-hidden="true" />
             {copy.cta}
-          </a>
+          </EmailButton>
           <a
             href="https://www.linkedin.com/in/santiago-requelme/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="hover-host inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {copy.linkedin}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hover-line">{copy.linkedin}</span>
+            <ArrowUpRight className="btn-fly h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>

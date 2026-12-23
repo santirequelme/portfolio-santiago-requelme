@@ -28,10 +28,10 @@ export function Footer() {
         </AnimatePresence>
 
         {/* Right: system link + social icons */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <Link
             href="/system"
-            className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+            className="font-mono text-xs hover-line uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("footer.system")}
           </Link>
@@ -39,7 +39,7 @@ export function Footer() {
             href="https://github.com/santirequelme/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+            className="hover-icon"
             aria-label="GitHub"
           >
             <svg
@@ -62,7 +62,7 @@ export function Footer() {
             href="https://www.linkedin.com/in/santiago-requelme/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+            className="hover-icon"
             aria-label="LinkedIn"
           >
             <svg
