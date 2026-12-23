@@ -13,8 +13,8 @@ object Tokens {
   val colorBorder = Color(0xff2e3037)
   val colorControlBorder = Color(0xff6b6e78)
   val colorMuted = Color(0xffa0a0ab)
-  val colorOnPrimary = Color(0xff000000)
-  val colorPrimary = Color(0xffe23a0d)
+  val colorOnPrimary = Color(0xffffffff)
+  val colorPrimary = Color(0xffd01468)
   val colorSurface = Color(0xff1b1c21)
   val colorText = Color(0xfff2f2f4)
   val controlLg = 48.00.dp

@@ -5,48 +5,65 @@
 
 :root,
 .light {
-  /* Warm paper + ink, red-orange signal */
-  --background: oklch(0.985 0.004 75);
-  --foreground: oklch(0.17 0.01 50);
-  --card: oklch(0.995 0.002 75);
-  --card-foreground: oklch(0.17 0.01 50);
-  --primary: oklch(0.6 0.21 34);
-  --primary-foreground: oklch(0.99 0.003 75);
-  --secondary: oklch(0.95 0.008 70);
-  --secondary-foreground: oklch(0.17 0.01 50);
-  --accent: oklch(0.53 0.2 27);
-  --accent-foreground: oklch(0.99 0.003 75);
-  --muted: oklch(0.86 0.01 65);
-  --muted-foreground: oklch(0.45 0.015 55);
+  /* Electric Dusk: cool lilac paper, violet-black ink, magenta to blue.
+     --primary is a deeper magenta than --brand-1, so small text and icons
+     keep 4.5:1; the brand stops are for gradients and large type. */
+  --background: #f6f5fb;
+  --foreground: #14121f;
+  --card: #ffffff;
+  --card-foreground: #14121f;
+  --primary: #b80d5a;
+  --primary-foreground: #ffffff;
+  --secondary: #edeaf6;
+  --secondary-foreground: #14121f;
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+  --muted: #d9d5e8;
+  --muted-foreground: #5b5873;
   --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0.003 75);
-  --border: oklch(0.9 0.008 65);
-  --input: oklch(0.97 0.005 70);
-  --ring: oklch(0.6 0.21 34);
+  --destructive-foreground: #ffffff;
+  --border: #e3e0ef;
+  --input: #f9f8fd;
+  --ring: #b80d5a;
+  --brand-1: #e11d74;
+  --brand-2: #9333ea;
+  --brand-3: #2563eb;
+  --gradient-brand: linear-gradient(100deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
+  /* Behind button labels: only stops that keep the label at 4.5:1. */
+  --gradient-action: linear-gradient(100deg, #db1a70, #7c3aed);
+  --halo-1: rgb(255 77 141 / 0.24);
+  --halo-2: rgb(109 139 255 / 0.28);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.14 0.008 50);
-  --foreground: oklch(0.96 0.006 75);
-  --card: oklch(0.18 0.01 50);
-  --card-foreground: oklch(0.96 0.006 75);
-  --primary: oklch(0.69 0.2 38);
-  --primary-foreground: oklch(0.14 0.008 50);
-  --secondary: oklch(0.21 0.01 50);
-  --secondary-foreground: oklch(0.96 0.006 75);
-  --accent: oklch(0.63 0.21 28);
-  --accent-foreground: oklch(0.14 0.008 50);
-  --muted: oklch(0.32 0.01 55);
-  --muted-foreground: oklch(0.7 0.012 65);
+  --background: #0e0c18;
+  --foreground: #f3f1fb;
+  --card: #171427;
+  --card-foreground: #f3f1fb;
+  --primary: #ff6ba3;
+  --primary-foreground: #0e0c18;
+  --secondary: #1f1b33;
+  --secondary-foreground: #f3f1fb;
+  --accent: #b57bff;
+  --accent-foreground: #0e0c18;
+  --muted: #35304d;
+  --muted-foreground: #a6a1c0;
   --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.14 0.008 50);
-  --border: oklch(0.27 0.01 50);
-  --input: oklch(0.18 0.01 50);
-  --ring: oklch(0.69 0.2 38);
+  --destructive-foreground: #0e0c18;
+  --border: #2a2540;
+  --input: #171427;
+  --ring: #ff6ba3;
+  --brand-1: #ff5c9a;
+  --brand-2: #b57bff;
+  --brand-3: #6e9bff;
+  --gradient-brand: linear-gradient(100deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
+  --gradient-action: linear-gradient(100deg, #ff5c9a, #b57bff);
+  --halo-1: rgb(255 77 141 / 0.2);
+  --halo-2: rgb(109 139 255 / 0.2);
 }
 
-/* AI Engineering Lab: graphite instead of warm charcoal, plus restrained
+/* AI Engineering Lab: graphite instead of violet ink, plus restrained
    violet / blue / green accents for code and diagrams. Scoped to /lab. */
 .lab-scope {
   --background: oklch(0.155 0.004 270);
@@ -65,6 +82,9 @@
   --lab-cyan: oklch(0.8 0.1 200);
   --lab-comment: oklch(0.6 0.01 270);
   --lab-editor: oklch(0.135 0.004 270);
+  /* The lab keeps a plain backdrop. */
+  --halo-1: transparent;
+  --halo-2: transparent;
 }
 
 html:has(.lab-page) {
@@ -301,7 +321,7 @@ html {
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: var(--gradient-brand);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -405,6 +425,13 @@ html {
   --tech-line: color-mix(in oklch, var(--foreground) 4.5%, transparent);
   --tech-mark: color-mix(in oklch, var(--foreground) 22%, transparent);
   --tech-guide: color-mix(in oklch, var(--foreground) 16%, transparent);
+}
+
+/* Brand halos behind the grid: plain gradients, no blur filter to paint. */
+.tech-halo {
+  background:
+    radial-gradient(closest-side, var(--halo-1), transparent) -12vmax -16vmax / 62vmax 62vmax no-repeat,
+    radial-gradient(closest-side, var(--halo-2), transparent) calc(100% + 16vmax) 34% / 58vmax 58vmax no-repeat;
 }
 
 /* Fade the whole drafting surface towards the edges */

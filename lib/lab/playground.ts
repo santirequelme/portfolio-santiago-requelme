@@ -30,7 +30,7 @@ export interface PlaygroundConfig {
 }
 
 export const ACCENT_PRESETS = [
-  { name: "Signal", value: "#E23A0D" },
+  { name: "Magenta", value: "#D01468" },
   { name: "Violet", value: "#7C5CFC" },
   { name: "Blue", value: "#2F7CF6" },
   { name: "Green", value: "#16A361" },

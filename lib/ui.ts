@@ -3,7 +3,7 @@
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium select-none " +
-  "transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out " +
+  "transition-[background-color,border-color,color,box-shadow,transform,filter] duration-200 ease-out " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
   "active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
 
@@ -14,10 +14,11 @@ const sizes = {
 }
 
 const variants = {
-  // Solid signal colour with a hairline top highlight; lifts its shadow on hover.
+  // Brand gradient with a hairline top highlight; deepens and lifts its shadow on hover.
+  // bg-primary stays underneath as the fallback.
   primary:
-    "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.12)] " +
-    "hover:bg-[color-mix(in_oklch,var(--primary)_88%,black)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--primary)]",
+    "bg-primary bg-[image:var(--gradient-action)] text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.12)] " +
+    "hover:brightness-95 dark:hover:brightness-105 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_var(--primary)]",
   // Ink on paper: the neutral counterpart to primary.
   ink:
     "bg-foreground text-background shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:bg-foreground/85",

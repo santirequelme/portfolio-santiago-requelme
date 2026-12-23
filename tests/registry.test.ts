@@ -93,9 +93,9 @@ describe("tokens", () => {
 
   it("serves the generated files for CSS, Swift and Kotlin", () => {
     const { files } = getTokens()
-    assert.match(files.css.code, /--ds-color-primary: #e23a0d;/)
+    assert.match(files.css.code, /--ds-color-primary: #d01468;/)
     assert.match(files.swift.code, /static let colorPrimary = Color\(/)
-    assert.match(files.kotlin.code, /val colorPrimary = Color\(0xffe23a0d\)/)
+    assert.match(files.kotlin.code, /val colorPrimary = Color\(0xffd01468\)/)
   })
 })
 
@@ -128,7 +128,7 @@ describe("validateUsage", () => {
   })
 
   it("catches a hardcoded colour and points to the token", () => {
-    const r = report("button", { children: "Save", style: { background: "#E23A0D" } })
+    const r = report("button", { children: "Save", style: { background: "#D01468" } })
     assert.equal(r.valid, false)
     const issue = r.issues.find((i) => i.kind === "hardcoded_value")
     assert.ok(issue)

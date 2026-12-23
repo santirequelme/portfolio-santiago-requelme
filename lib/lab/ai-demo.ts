@@ -40,7 +40,7 @@ function componentExcerpt(id: "card" | "button", stack: "angular") {
 }
 
 // The agent's first draft of the save button, before it checks the spec.
-export const DRAFT_BUTTON = { variant: "brand", children: "Save", style: { background: "#E23A0D", padding: "10px 16px" } }
+export const DRAFT_BUTTON = { variant: "brand", children: "Save", style: { background: "#D01468", padding: "10px 16px" } }
 export const FINAL_BUTTON = { variant: "primary", children: DEMO_TEXT.action }
 
 export function toolSteps(rules: RulesEntry): ToolStep[] {

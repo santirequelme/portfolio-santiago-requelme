@@ -13,9 +13,9 @@ import { buttonClass, chipAccentClass, chipClass, type ButtonSize, type ButtonVa
 const COPY = {
   en: {
     eyebrow: "Portfolio system · v1.0",
-    title: "Paper, ink & signal",
+    title: "Electric dusk",
     intro:
-      "The small design system behind this portfolio: warm paper surfaces, near-black ink and a single red-orange signal colour. Light mode leads; dark mode follows the same tokens.",
+      "The small design system behind this portfolio: cool lilac surfaces, violet-black ink and one gradient that runs from magenta through violet to blue. Light mode leads; dark mode follows the same tokens.",
     color: "Colour",
     colorNote: "Live values from the CSS custom properties, in both themes.",
     light: "Light",
@@ -47,9 +47,9 @@ const COPY = {
   },
   es: {
     eyebrow: "Sistema del portfolio · v1.0",
-    title: "Papel, tinta y señal",
+    title: "Electric dusk",
     intro:
-      "El pequeño design system detrás de este portfolio: superficies de papel cálido, tinta casi negra y un único color señal rojo anaranjado. El modo claro manda; el oscuro sigue los mismos tokens.",
+      "El pequeño design system detrás de este portfolio: superficies lila frías, tinta violeta casi negra y un único gradiente que va del magenta al azul pasando por el violeta. El modo claro manda; el oscuro sigue los mismos tokens.",
     color: "Color",
     colorNote: "Valores en vivo de las custom properties de CSS, en ambos temas.",
     light: "Claro",
@@ -82,14 +82,14 @@ const COPY = {
 }
 
 const COLOR_TOKENS = [
-  { token: "background", name: "Paper" },
+  { token: "background", name: "Mist" },
   { token: "card", name: "Sheet" },
-  { token: "secondary", name: "Sand" },
+  { token: "secondary", name: "Haze" },
   { token: "border", name: "Rule" },
-  { token: "muted-foreground", name: "Graphite" },
+  { token: "muted-foreground", name: "Slate" },
   { token: "foreground", name: "Ink" },
-  { token: "primary", name: "Signal" },
-  { token: "accent", name: "Ember" },
+  { token: "primary", name: "Magenta" },
+  { token: "accent", name: "Violet" },
 ]
 
 const DISPLAY_SIZES = [
@@ -176,6 +176,13 @@ function SwatchColumn({ theme, label }: { theme: "light" | "dark"; label: string
           </li>
         ))}
       </ul>
+      <div className="sys-swatch mt-2 overflow-hidden rounded-control border border-border bg-card">
+        <div className="h-14" style={{ background: "var(--gradient-brand)" }} />
+        <div className="flex flex-wrap items-baseline justify-between gap-2 p-3">
+          <p className="text-sm font-semibold">Dusk</p>
+          <p className="font-mono text-[10px] text-muted-foreground">--gradient-brand</p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -292,8 +299,15 @@ export function SystemView() {
           <p className="sys-hero-fade mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{c.intro}</p>
         </div>
 
-        {/* Signature mark: baseline grid, kerning brackets and a signal square */}
+        {/* Signature mark: baseline grid, kerning brackets and a gradient square */}
         <svg viewBox="0 0 200 200" className="sys-mark h-40 w-40 md:h-52 md:w-52" aria-hidden="true">
+          <defs>
+            <linearGradient id="sys-mark-dusk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="var(--brand-1)" />
+              <stop offset="0.52" stopColor="var(--brand-2)" />
+              <stop offset="1" stopColor="var(--brand-3)" />
+            </linearGradient>
+          </defs>
           <g className="stroke-foreground" fill="none" strokeWidth={1.5}>
             <path className="draw" pathLength={1} strokeDasharray={1} d="M10 150 H190" />
             <path className="draw" pathLength={1} strokeDasharray={1} d="M10 110 H190" opacity={0.35} />
@@ -302,7 +316,7 @@ export function SystemView() {
             <path className="draw" pathLength={1} strokeDasharray={1} d="M160 40 V170" />
             <path className="draw" pathLength={1} strokeDasharray={1} d="M40 40 H55 M40 170 H55 M160 40 H145 M160 170 H145" />
           </g>
-          <rect className="drop fill-primary" x={78} y={86} width={44} height={64} />
+          <rect className="drop" fill="url(#sys-mark-dusk)" x={78} y={86} width={44} height={64} />
           <circle className="drop fill-foreground" cx={100} cy={70} r={6} />
         </svg>
       </header>
@@ -477,7 +491,7 @@ export function SystemView() {
                 <p className="mt-2 text-sm text-muted-foreground">{c.cardBody}</p>
               </div>
               <span className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-control border border-border transition-colors duration-500 group-hover:border-primary group-hover:text-primary-foreground">
-                <span className="absolute inset-0 scale-0 bg-primary transition-transform duration-500 group-hover:scale-100" />
+                <span className="absolute inset-0 scale-0 bg-[image:var(--gradient-action)] transition-transform duration-500 group-hover:scale-100" />
                 <ArrowUpRight className="relative h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
               </span>
             </div>

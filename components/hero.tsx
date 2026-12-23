@@ -153,7 +153,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4 }}
-                className="block text-foreground/25 dark:text-foreground/40 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2"
+                className="text-gradient mx-auto block w-fit pb-1 lg:mx-0 text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2"
               >
                 {t("hero.subtitle")}
               </motion.span>

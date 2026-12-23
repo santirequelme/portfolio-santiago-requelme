@@ -3,8 +3,8 @@
     "surface": {"$type": "color", "$value": "#1B1C21", "$description": "Card background", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
     "text": {"$type": "color", "$value": "#F2F2F4", "$description": "Primary text on surface", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
     "muted": {"$type": "color", "$value": "#A0A0AB", "$description": "Secondary text: card body, hints, placeholders", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
-    "primary": {"$type": "color", "$value": "#E23A0D", "$description": "Brand accent: buttons, links, focus", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
-    "onPrimary": {"$type": "color", "$value": "#000000", "$description": "Text on primary, picked for contrast", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
+    "primary": {"$type": "color", "$value": "#D01468", "$description": "Brand accent: buttons, links, focus", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
+    "onPrimary": {"$type": "color", "$value": "#FFFFFF", "$description": "Text on primary, picked for contrast", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
     "border": {"$type": "color", "$value": "#2E3037", "$description": "Decorative hairlines and outlined cards", "$extensions": {"dev.santirequelme": {"scope": "shared"}}},
     "controlBorder": {"$type": "color", "$value": "#6B6E78", "$description": "Boundary of form fields, at least 3:1 against surface", "$extensions": {"dev.santirequelme": {"scope": "shared"}}}
   },

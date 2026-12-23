@@ -104,6 +104,9 @@ export function SpatialBackground() {
 
   return (
     <div ref={rootRef} aria-hidden="true" data-cursor="off" className="tech-bg pointer-events-none fixed inset-0 z-0 print:hidden">
+      {/* Magenta and blue halos (--halo-1, --halo-2) */}
+      <div className="tech-halo absolute inset-0" />
+
       {/* Drafting grid: minor + major lines, faded towards the edges */}
       <div ref={gridRef} className="tech-grid absolute inset-0" />
 

@@ -21,10 +21,10 @@ describe("token audit", () => {
     assert.deepEqual(auditPlayground().filter((c) => !c.pass).map((c) => c.label), [])
   })
 
-  it("fails the old text on primary (#111111, 4.35:1)", () => {
+  it("fails dark text on primary (#111111)", () => {
     const fails = failing(edit((t) => (t.color.onPrimary.$value = "#111111")))
     assert.equal(fails.length, 1)
-    assert.match(fails[0].detail, /4\.35:1, needs 4\.5:1/)
+    assert.match(fails[0].detail, /needs 4\.5:1/)
   })
 
   it("fails the old input border (#2E3037, about 1.3:1)", () => {

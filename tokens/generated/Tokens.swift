@@ -12,8 +12,8 @@ public enum Tokens {
     public static let colorBorder = Color(red: 0.180, green: 0.188, blue: 0.216, opacity: 1) /** Decorative hairlines and outlined cards */
     public static let colorControlBorder = Color(red: 0.420, green: 0.431, blue: 0.471, opacity: 1) /** Boundary of form fields, at least 3:1 against surface */
     public static let colorMuted = Color(red: 0.627, green: 0.627, blue: 0.671, opacity: 1) /** Secondary text: card body, hints, placeholders */
-    public static let colorOnPrimary = Color(red: 0.000, green: 0.000, blue: 0.000, opacity: 1) /** Text on primary, picked for contrast */
-    public static let colorPrimary = Color(red: 0.886, green: 0.227, blue: 0.051, opacity: 1) /** Brand accent: buttons, links, focus */
+    public static let colorOnPrimary = Color(red: 1.000, green: 1.000, blue: 1.000, opacity: 1) /** Text on primary, picked for contrast */
+    public static let colorPrimary = Color(red: 0.816, green: 0.078, blue: 0.408, opacity: 1) /** Brand accent: buttons, links, focus */
     public static let colorSurface = Color(red: 0.106, green: 0.110, blue: 0.129, opacity: 1) /** Card background */
     public static let colorText = Color(red: 0.949, green: 0.949, blue: 0.957, opacity: 1) /** Primary text on surface */
     public static let controlLg = CGFloat(48.00) /** Large control height */
