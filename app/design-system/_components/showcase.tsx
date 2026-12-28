@@ -232,6 +232,9 @@ export function Showcase() {
                 <Badge tone="neutral" dot>Token-driven</Badge>
                 <Badge tone="info" dot>16 sections</Badge>
               </div>
+              <Link href="/overbooked" className="dsx-btn dsx-btn--md dsx-btn--secondary" style={{ marginTop: "var(--ds-space-6)" }}>
+                See Aura in a product: Overbooked <ChevronRight size={16} aria-hidden="true" />
+              </Link>
             </header>
 
             {/* ═══════════════════ FOUNDATIONS ═══════════════════ */}

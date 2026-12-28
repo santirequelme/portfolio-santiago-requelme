@@ -296,6 +296,11 @@ changelog: feat(button): add loading state`,
       title: "From design to production, with someone accountable.",
       body: "The workflow behind the system: what AI speeds up, what I decide, and how a vague first pass becomes a reviewed component.",
     },
+    product: {
+      title: "The same thinking, in a product.",
+      body: "Overbooked is a concept app where an agent plans and a person approves, corrects or undoes. It shows how I design for AI, not just with it.",
+      cta: "Open Overbooked",
+    },
     closing: {
       title: "Want this for your team?",
       body: "If your team rewrites the same components in every app, or your agents keep inventing styles, I can set up the tokens, specs, components and registry for your product.",
@@ -518,6 +523,11 @@ changelog: feat(button): add loading state`,
       marker: "Cómo trabajo",
       title: "Del diseño a producción, con alguien responsable.",
       body: "El flujo detrás del sistema: qué acelera la IA, qué decido yo y cómo una primera versión vaga se convierte en un componente revisado.",
+    },
+    product: {
+      title: "La misma idea, en un producto.",
+      body: "Overbooked es una app conceptual donde un agente planifica y una persona aprueba, corrige o deshace. Muestra cómo diseño para la IA, no solo con ella.",
+      cta: "Abrir Overbooked",
     },
     closing: {
       title: "¿Lo quieres para tu equipo?",

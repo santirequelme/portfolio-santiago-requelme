@@ -1,7 +1,6 @@
 "use client"
 
-import { createPortal } from "react-dom"
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useId, useRef, type ReactNode } from "react"
 import { Check, X, AlertTriangle } from "lucide-react"
 
 /* ── Button ────────────────────────────────────────────────────────────── */
@@ -164,43 +163,55 @@ export function ConfirmDialog({
   onConfirm: () => void
   onCancel: () => void
 }) {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  const ref = useRef<HTMLDialogElement>(null)
+  const id = useId()
 
+  // The native modal traps focus, gives it back on close and handles Escape.
+  // It stays inside the themed root, so it also gets the tokens.
   useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCancel()
-      if (e.key === "Enter") onConfirm()
-    }
-    document.addEventListener("keydown", onKey)
-    return () => document.removeEventListener("keydown", onKey)
-  }, [open, onCancel, onConfirm])
+    const dialog = ref.current
+    if (!open || !dialog) return
+    dialog.showModal()
+    return () => dialog.close()
+  }, [open])
 
-  if (!open || !mounted) return null
+  if (!open) return null
 
   const iconBg = tone === "danger" ? "var(--ds-danger-soft)" : "var(--ds-primary-soft)"
-  const iconColor = tone === "danger" ? "var(--ds-danger)" : "var(--ds-primary)"
+  const iconColor = tone === "danger" ? "var(--ds-danger-text)" : "var(--ds-primary-text)"
 
-  return createPortal(
-    <div className="dsx-overlay" role="presentation" onClick={onCancel}>
-      <div className="dsx-dialog" role="alertdialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <div className="dsx-dialog__icon" style={{ background: iconBg, color: iconColor }}>
-          <AlertTriangle size={22} />
-        </div>
-        <h3 className="dsx-dialog__title">{title}</h3>
-        <p className="dsx-dialog__msg">{message}</p>
-        <div className="dsx-dialog__actions">
-          <Button variant="ghost" onClick={onCancel}>
-            {cancelLabel}
-          </Button>
-          <Button variant={tone === "danger" ? "danger" : "primary"} onClick={onConfirm}>
-            {confirmLabel}
-          </Button>
-        </div>
+  return (
+    <dialog
+      ref={ref}
+      className="dsx-dialog"
+      role="alertdialog"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-message`}
+      onCancel={(e) => {
+        e.preventDefault()
+        onCancel()
+      }}
+      onClick={(e) => {
+        // Only a click on the backdrop lands outside the box.
+        const box = e.currentTarget.getBoundingClientRect()
+        const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom
+        if (e.target === e.currentTarget && outside) onCancel()
+      }}
+    >
+      <div className="dsx-dialog__icon" style={{ background: iconBg, color: iconColor }}>
+        <AlertTriangle size={22} aria-hidden="true" />
       </div>
-    </div>,
-    document.body,
+      <h3 id={`${id}-title`} className="dsx-dialog__title">{title}</h3>
+      <p id={`${id}-message`} className="dsx-dialog__msg">{message}</p>
+      <div className="dsx-dialog__actions">
+        <Button variant="ghost" onClick={onCancel}>
+          {cancelLabel}
+        </Button>
+        <Button variant={tone === "danger" ? "danger" : "primary"} onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
+      </div>
+    </dialog>
   )
 }
 
@@ -208,14 +219,10 @@ export function ConfirmDialog({
 export type Toast = { id: number; tone: "success" | "danger" | "info"; title: string; message?: string }
 
 export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: number) => void }) {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-  if (!mounted) return null
-
   const icon = (tone: Toast["tone"]) =>
     tone === "success" ? <Check size={16} /> : tone === "danger" ? <X size={16} /> : <AlertTriangle size={16} />
 
-  return createPortal(
+  return (
     <div className="dsx-toaster">
       {toasts.map((t) => (
         <div key={t.id} className={`dsx-toast dsx-toast--${t.tone}`} role="status">
@@ -234,7 +241,6 @@ export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id
           </button>
         </div>
       ))}
-    </div>,
-    document.body,
+    </div>
   )
 }

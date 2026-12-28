@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useRef, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowUpRight, Check, Mail, Sparkles, UserRound } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
@@ -144,6 +145,19 @@ export function LabView({ rules, savings }: { rules: RulesEntry; savings: Saving
       <Section id="principles" index="05" marker={c.principles.marker} title={c.principles.title}>
         <Principles copy={c.principles} />
       </Section>
+
+      <section aria-labelledby="product-title" className="lab-section py-12 md:py-16">
+        <div className="lab-reveal grid gap-6 border-y border-border py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+          <div>
+            <h2 id="product-title" className="font-display text-2xl leading-[1.1] md:text-[1.75rem]">{c.product.title}</h2>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">{c.product.body}</p>
+          </div>
+          <Link href="/overbooked" className={buttonClass("secondary", "lg", "w-fit")}>
+            {c.product.cta}
+            <ArrowUpRight className="btn-fly h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       <Closing copy={c.closing} />
     </div>
