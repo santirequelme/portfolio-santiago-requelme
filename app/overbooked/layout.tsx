@@ -1,10 +1,8 @@
 import type { ReactNode } from "react"
-import { Schibsted_Grotesk } from "next/font/google"
+import "../design-system/design-system.css"
 import "./overbooked.css"
 
-// Its own product, so its own typeface. Loaded only under /overbooked.
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-ob" })
-
+// Built with Aura, the design system at /design-system.
 export default function OverbookedLayout({ children }: { children: ReactNode }) {
-  return <div className={schibsted.variable}>{children}</div>
+  return children
 }

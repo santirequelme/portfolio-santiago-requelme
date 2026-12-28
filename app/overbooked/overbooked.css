@@ -1,38 +1,22 @@
-/* Overbooked: a night desk. Lamp green for what is settled, key brass for what
-   needs a person. Everything is scoped under .ob, apart from the page colour. */
-html:has(.ob) {
-  background: #e9eeea;
+/* Overbooked is built with Aura (/design-system). Colour, type, radius and motion
+   come from its --ds-* tokens; only the layout and the key board live here. */
+html:has(.ob),
+html:has(.ob) body {
+  background: #fafafa; /* --ds-bg, which html can't read from .ds-root */
   color-scheme: light;
 }
-html:has(.ob) body {
-  background: #e9eeea;
+html:has(.ob[data-theme="dark"]),
+html:has(.ob[data-theme="dark"]) body {
+  background: #0a0a0d;
+  color-scheme: dark;
 }
 
 .ob {
-  --ground: #e9eeea;
-  --paper: #fbfcfb;
-  --ink: #14231d;
-  --soft: #4c5f56;
-  --line: #ccd6d0;
-  --control: #7d9087;
-  --green: #0e5a43;
-  --green-deep: #0a4534;
-  --green-pale: #d5e8de;
-  --brass: #f2c14e;
-  --brass-pale: #fcf0cf;
-  --brass-ink: #6b4a00;
-  --red: #a3281c;
-  --red-pale: #f8e2dd;
-  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
-  min-height: 100vh;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-ob), system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: var(--ds-text-md);
   line-height: 1.5;
 }
 .ob :is(h1, h2, h3) {
-  font-family: inherit;
+  font-family: var(--ds-font-display);
   text-wrap: balance;
 }
 /* No specificity, so any class below can add its own spacing. */
@@ -46,7 +30,7 @@ html:has(.ob) body {
 .ob input:focus-visible,
 .ob .ob-history:focus-visible,
 .ob label:has(> input[type="radio"]:focus-visible) {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--ds-primary);
   outline-offset: 2px;
 }
 .ob svg {
@@ -65,9 +49,7 @@ html:has(.ob) body {
   padding: 1rem 1.25rem;
 }
 .ob-mark {
-  font-size: 1.125rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  padding: 0;
 }
 .ob-bar-links {
   display: flex;
@@ -76,48 +58,29 @@ html:has(.ob) body {
 }
 .ob-link {
   padding: 0.5rem 0;
-  color: var(--soft);
-  font-size: 0.9375rem;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-base);
   text-decoration: underline transparent 1.5px;
   text-underline-offset: 0.25em;
   transition: text-decoration-color 0.2s, color 0.2s;
 }
 
-/* Buttons */
-.ob-btn {
-  display: inline-flex;
-  min-height: 2.5rem;
+.ob-bar-tools {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--control);
-  border-radius: 0.5rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, scale 0.2s var(--ease);
+  gap: var(--ds-space-4);
 }
-.ob-btn:active {
-  scale: 0.97;
+.ob .dsx-btn {
+  height: auto;
+  min-height: 2.5rem;
+  padding-block: var(--ds-space-2);
+  line-height: 1.25;
+  white-space: normal;
 }
-.ob-btn:disabled {
-  border-color: var(--line);
-  color: var(--soft);
-  cursor: default;
-  opacity: 0.65;
-}
-.ob-btn-main {
-  border-color: var(--green);
-  background: var(--green);
-  color: #fff;
-}
-.ob-btn-main:disabled {
-  border-color: var(--control);
-  background: var(--soft);
-  color: #fff;
+.ob-inline {
+  color: var(--ds-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* Layout */
@@ -148,7 +111,7 @@ html:has(.ob) body {
 }
 .ob-head p {
   margin-top: 0.6rem;
-  color: var(--soft);
+  color: var(--ds-text-secondary);
 }
 .ob-title {
   display: flex;
@@ -160,14 +123,14 @@ html:has(.ob) body {
 }
 .ob-title h2,
 .ob-panel h2 {
-  font-size: 1.125rem;
+  font-size: var(--ds-text-lg);
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .ob-small,
 .ob-note {
-  color: var(--soft);
-  font-size: 0.875rem;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
 }
 .ob-muted {
   font-weight: 450;
@@ -179,12 +142,12 @@ html:has(.ob) body {
   display: grid;
   gap: 0.9rem;
   padding: 1.1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: var(--green-pale);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-primary-soft);
   transition: background-color 0.4s;
 }
 .ob-agent[data-tone="alert"] {
-  background: var(--red-pale);
+  background: var(--ds-danger-soft);
 }
 .ob-agent > p {
   max-width: 62ch;
@@ -201,19 +164,21 @@ html:has(.ob) body {
   margin-top: 0.6rem;
 }
 .ob-agent .ob-small {
-  color: var(--ink);
+  color: var(--ds-text);
 }
 
 /* Key board */
 .ob-board {
-  border-radius: 0.75rem;
-  background: var(--paper);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-xs);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
 }
 .ob-row {
   display: grid;
   gap: 0.6rem 1.25rem;
   padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ds-border);
 }
 .ob-row-name {
   display: flex;
@@ -229,15 +194,15 @@ html:has(.ob) body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--soft);
-  font-size: 0.875rem;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
   font-variant-numeric: tabular-nums;
 }
 .ob-row[data-down] .ob-row-name strong {
   text-decoration: line-through;
 }
 .ob-row[data-down] .ob-row-name > span {
-  color: var(--red);
+  color: var(--ds-danger-text);
   font-weight: 600;
 }
 .ob-hooks {
@@ -251,7 +216,7 @@ html:has(.ob) body {
   width: 0.7rem;
   height: 0.7rem;
   margin: 0 0.45rem;
-  border: 2px solid var(--control);
+  border: 2px solid var(--ds-text-subtle);
   border-radius: 50%;
 }
 .ob-key {
@@ -260,10 +225,10 @@ html:has(.ob) body {
   align-items: center;
   gap: 0.5rem;
   padding: 0.3rem 0.85rem 0.3rem 0.65rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ds-border);
   border-radius: 1.25rem 0.5rem 0.5rem 1.25rem;
-  background: var(--ground);
-  font-size: 0.9375rem;
+  background: var(--ds-surface-2);
+  font-size: var(--ds-text-base);
   font-weight: 600;
   transition: background-color 0.35s, border-color 0.35s, color 0.35s, box-shadow 0.2s;
 }
@@ -275,38 +240,38 @@ button.ob-key {
   height: 0.7rem;
   border: 2px solid currentColor;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--ds-surface);
   opacity: 0.75;
 }
 .ob-key[data-status="check"] {
-  border-color: #d6a32c;
-  background: var(--brass);
-  color: #2f2200;
+  border-color: var(--ds-warning);
+  background: var(--ds-warning-soft);
+  color: var(--ds-warning-text);
 }
 .ob-key[data-status="routine"],
 .ob-key[data-status="asking"] {
-  border-color: var(--green);
-  background: var(--paper);
-  color: var(--green-deep);
+  border-color: var(--ds-primary);
+  background: var(--ds-surface);
+  color: var(--ds-primary-text);
 }
 .ob-key[data-status="held"] {
-  border-color: var(--green);
-  background: var(--green);
-  color: #fff;
+  border-color: var(--ds-success);
+  background: var(--ds-success-soft);
+  color: var(--ds-success-text);
 }
 .ob-key[data-status="held"] .ob-key-hole {
   background: transparent;
 }
 .ob-key[data-current] {
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+  box-shadow: 0 0 0 3px var(--ds-surface), 0 0 0 5px var(--ds-text);
 }
 .ob-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
   padding: 0.75rem 1.25rem;
-  color: var(--soft);
-  font-size: 0.875rem;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
 }
 .ob-legend li {
   display: inline-flex;
@@ -317,24 +282,27 @@ button.ob-key {
   content: "";
   width: 0.8rem;
   height: 0.8rem;
-  border: 1.5px solid var(--green);
+  border: 1.5px solid var(--ds-primary);
   border-radius: 50% 0.2rem 0.2rem 50%;
 }
 .ob-legend [data-status="check"]::before {
-  border-color: #d6a32c;
-  background: var(--brass);
+  border-color: var(--ds-warning);
+  background: var(--ds-warning-soft);
 }
 .ob-legend [data-status="held"]::before {
-  background: var(--green);
+  border-color: var(--ds-success);
+  background: var(--ds-success-soft);
 }
 
 /* Moves */
 .ob-moves {
-  border-radius: 0.75rem;
-  background: var(--paper);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-xs);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
 }
 .ob-move + .ob-move {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ds-border);
 }
 .ob-move-top {
   display: flex;
@@ -350,7 +318,7 @@ button.ob-key {
   align-items: center;
   gap: 0.35rem 1rem;
   padding: 0.9rem 0 0.9rem 1.25rem;
-  border-radius: 0.75rem;
+  border-radius: var(--ds-radius-lg);
   text-align: left;
   cursor: pointer;
 }
@@ -363,27 +331,26 @@ button.ob-key {
   gap: 0.4rem;
   font-weight: 650;
 }
-.ob-move-head span span {
-  color: var(--soft);
-  font-size: 0.875rem;
+.ob-move-head > span > span {
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
   font-variant-numeric: tabular-nums;
 }
 .ob-move-where {
   grid-column: 1;
 }
-.ob-move[data-status="check"] .ob-move-where > span {
-  color: var(--brass-ink);
-  font-weight: 600;
-}
-.ob-move[data-status="held"] .ob-move-where > span {
-  color: var(--green);
-  font-weight: 600;
+.ob-move-state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.2rem;
 }
 .ob-chevron {
   grid-row: 1 / span 2;
   grid-column: 2;
-  color: var(--soft);
-  transition: rotate 0.3s var(--ease);
+  color: var(--ds-text-secondary);
+  transition: rotate 0.3s var(--ds-ease-emphasized);
 }
 .ob-move[data-open] .ob-chevron {
   rotate: 180deg;
@@ -399,7 +366,7 @@ button.ob-key {
 }
 .ob-detail h3 {
   margin-bottom: 0.4rem;
-  font-size: 0.9375rem;
+  font-size: var(--ds-text-base);
   font-weight: 700;
 }
 .ob-detail > h3 {
@@ -424,7 +391,7 @@ button.ob-key {
   height: 0.4rem;
   margin-right: 0.6rem;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--ds-primary);
   vertical-align: 0.15em;
 }
 .ob-cost div {
@@ -437,14 +404,14 @@ button.ob-key {
 .ob-cost div:last-child {
   margin-top: 0.25rem;
   padding-top: 0.4rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ds-border);
   font-weight: 700;
 }
 .ob-letter {
   max-width: 62ch;
   padding: 0.9rem 1.1rem;
   border-radius: 0.25rem 0.9rem 0.9rem 0.9rem;
-  background: var(--ground);
+  background: var(--ds-surface-2);
   text-wrap: pretty;
 }
 .ob-options {
@@ -459,8 +426,8 @@ button.ob-key {
   align-content: start;
   gap: 0.1rem 1rem;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--control);
-  border-radius: 0.5rem;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-md);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
@@ -474,16 +441,16 @@ button.ob-key {
 }
 .ob-option-effect {
   grid-column: 1 / -1;
-  color: var(--soft);
-  font-size: 0.875rem;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
 }
 .ob-option:disabled {
   border-style: dashed;
-  border-color: var(--line);
+  border-color: var(--ds-border);
   cursor: default;
 }
 .ob-option:disabled strong {
-  color: var(--soft);
+  color: var(--ds-text-secondary);
 }
 
 /* Rules */
@@ -514,7 +481,7 @@ button.ob-key {
 .ob-range input {
   width: 100%;
   height: 1.75rem;
-  accent-color: var(--green);
+  accent-color: var(--ds-primary);
   cursor: pointer;
 }
 .ob-choice legend {
@@ -523,13 +490,13 @@ button.ob-key {
 .ob-choice > div {
   display: flex;
   padding: 0.2rem;
-  border-radius: 0.6rem;
-  background: #d9e1dc;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
 }
 .ob-choice label {
   position: relative;
   flex: 1;
-  border-radius: 0.45rem;
+  border-radius: var(--ds-radius-sm);
   cursor: pointer;
 }
 .ob-choice input {
@@ -542,52 +509,27 @@ button.ob-key {
   display: grid;
   min-height: 2.25rem;
   place-items: center;
-  border-radius: 0.45rem;
-  color: var(--soft);
-  font-size: 0.9375rem;
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-base);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition: background-color 0.25s, color 0.25s;
 }
 .ob-choice input:checked + span {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-sm);
+  color: var(--ds-text);
 }
-.ob-toggle {
-  display: flex;
+.ob-toggle .dsx-switch {
+  width: 100%;
   min-height: 2rem;
-  align-items: center;
+  flex-direction: row-reverse;
   justify-content: space-between;
-  gap: 1rem;
-  cursor: pointer;
+  text-align: left;
 }
-.ob-toggle input {
-  position: relative;
-  width: 2.75rem;
-  height: 1.6rem;
-  flex: none;
-  appearance: none;
-  border-radius: 1rem;
-  background: var(--control);
-  cursor: pointer;
-  transition: background-color 0.25s;
-}
-.ob-toggle input::after {
-  content: "";
-  position: absolute;
-  top: 0.2rem;
-  left: 0.2rem;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  background: #fff;
-  transition: translate 0.3s var(--ease);
-}
-.ob-toggle input:checked {
-  background: var(--green);
-}
-.ob-toggle input:checked::after {
-  translate: 1.15rem 0;
+.ob-toggle .dsx-switch__label {
+  color: var(--ds-text);
 }
 .ob-history {
   display: grid;
@@ -596,35 +538,27 @@ button.ob-key {
   margin-top: 0.75rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-size: 0.9375rem;
+  font-size: var(--ds-text-base);
 }
 .ob-history strong {
   margin-right: 0.25rem;
   font-weight: 700;
 }
 .ob-history [data-by="Agent"] {
-  color: var(--soft);
+  color: var(--ds-text-secondary);
 }
 
 @media (hover: hover) {
   .ob-link:hover {
-    color: var(--ink);
+    color: var(--ds-text);
     text-decoration-color: currentColor;
   }
-  .ob-btn:not(:disabled):hover {
-    border-color: var(--ink);
-    background: #fff;
-  }
-  .ob-btn-main:not(:disabled):hover {
-    border-color: var(--green-deep);
-    background: var(--green-deep);
-  }
   .ob-option:not(:disabled):hover {
-    border-color: var(--green);
-    background: var(--green-pale);
+    border-color: var(--ds-primary);
+    background: var(--ds-primary-soft);
   }
   button.ob-key:hover {
-    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--control);
+    box-shadow: 0 0 0 3px var(--ds-surface), 0 0 0 4.5px var(--ds-border-strong);
   }
 }
 
@@ -637,10 +571,13 @@ button.ob-key {
     width: 100%;
     margin-left: 0;
   }
-  .ob-bar > .ob-btn {
+  .ob-bar-tools {
     margin-left: auto;
   }
-  .ob-btn,
+  .ob .dsx-btn,
+  .ob .dsx-switch {
+    min-height: 2.75rem;
+  }
   .ob-choice label > span {
     min-height: 2.75rem;
   }
@@ -682,6 +619,14 @@ button.ob-key {
     top: 1.5rem;
     align-self: start;
   }
+}
+
+/* Dark needs a lighter chip and accent to stand out from the surface. */
+.ob[data-theme="dark"] .ob-choice input:checked + span {
+  background: var(--ds-border-strong);
+}
+.ob[data-theme="dark"] .ob-range input {
+  accent-color: var(--ds-accent-400);
 }
 
 /* Design decisions */

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Frame } from "../_components/frame"
 
 export const metadata: Metadata = {
   title: "Overbooked: design decisions",
@@ -18,7 +19,7 @@ const DECISIONS = [
   {
     title: "Routine moves are quick, delicate ones are not",
     body: [
-      "If every move asks for the same click, people stop reading and approve everything. Routine moves can go in one batch. Children, access needs, anniversaries, Gold members or a high cost turn the key brass, and you have to open the move to approve it.",
+      "If every move asks for the same click, people stop reading and approve everything. Routine moves can go in one batch. Children, access needs, anniversaries, Gold members or a high cost turn the key amber, and you have to open the move to approve it.",
       "The person sets where that line is, or removes the shortcut entirely.",
     ],
   },
@@ -44,20 +45,14 @@ const DECISIONS = [
 
 export default function DecisionsPage() {
   return (
-    <div className="ob" lang="en">
-      <header className="ob-bar">
-        <Link href="/overbooked" className="ob-mark">Overbooked</Link>
-        <nav aria-label="Overbooked" className="ob-bar-links">
-          <Link href="/" className="ob-link">Portfolio</Link>
-        </nav>
-      </header>
+    <Frame>
       <main id="main-content" className="ob-read">
         <h1>How do you trust an agent with someone&rsquo;s night?</h1>
         <p className="ob-lead">
           Overbooked is a concept I designed and built to explore one question: what does a person need to see before letting an agent act for them? A hotel has six guests too many. The agent
           finds them beds. You stay responsible.
         </p>
-        <Link href="/overbooked" className="ob-btn ob-btn-main">Open the app</Link>
+        <Link href="/overbooked" className="dsx-btn dsx-btn--md dsx-btn--primary">Open the app</Link>
         {DECISIONS.map((d) => (
           <section key={d.title}>
             <h2>{d.title}</h2>
@@ -66,6 +61,17 @@ export default function DecisionsPage() {
             ))}
           </section>
         ))}
+        <section>
+          <h2>Built with my own design system</h2>
+          <p>
+            Buttons, badges, switches, the dialog and both themes come from <Link href="/design-system" className="ob-inline">Aura</Link>. The key board, the moves and the rules panel are specific
+            to this app and use Aura&rsquo;s tokens.
+          </p>
+          <p>
+            Using it in a real flow exposed problems a showcase had hidden: some badge text was too faint, and the dialog lost its colours and let keyboard focus escape. I fixed those in Aura, not
+            here, so every product built with it gets the fix.
+          </p>
+        </section>
         <section>
           <h2>What is real and what is not</h2>
           <p>
@@ -77,11 +83,11 @@ export default function DecisionsPage() {
         <section>
           <h2>What I would test next</h2>
           <p>
-            This hasn&rsquo;t been tested with hotel staff yet. I would start with two questions: do people open the brass keys because they care, or only because they have to? And do they read the
+            This hasn&rsquo;t been tested with hotel staff yet. I would start with two questions: do people open the amber keys because they care, or only because they have to? And do they read the
             message before sending it?
           </p>
         </section>
       </main>
-    </div>
+    </Frame>
   )
 }

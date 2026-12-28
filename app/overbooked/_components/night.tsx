@@ -4,6 +4,8 @@ import { useEffect, useMemo, useReducer, useState } from "react"
 import Link from "next/link"
 import { LayoutGroup, motion } from "framer-motion"
 import { ArrowRight, Check, ChevronDown, Footprints, CarTaxiFront, Lock, RotateCcw, Send, Undo2 } from "lucide-react"
+import { Badge, Button, ConfirmDialog, Switch } from "@/app/design-system/_components/ui"
+import { Frame } from "./frame"
 import { GUESTS, HOTELS, HOTEL_NAME, ROOMS_LEFT, TO_MOVE, guestById, hotelById, placeName, type Guest, type HotelId, type Place } from "@/lib/overbooked/data"
 import { alternatives, costOf, reasons, sensitivity, waysOut, type Plan } from "@/lib/overbooked/engine"
 import { currentPlan, initialState, reduce, situation, type Action, type State } from "@/lib/overbooked/state"
@@ -20,6 +22,8 @@ function statusOf(g: Guest, plan: Plan, s: State): Status {
   if (s.asking.includes(g.id)) return "asking"
   return sensitivity(g, hotelById(place), s.rules) ? "check" : "routine"
 }
+
+const TONE = { here: "neutral", routine: "accent", asking: "accent", check: "warning", held: "success" } as const
 
 const facts = (g: Guest) =>
   [g.kids ? `${g.adults} adults, ${plural(g.kids, "child", "children")}` : plural(g.adults, "adult"), plural(g.nights, "night"), g.tier && `${g.tier} member`].filter(Boolean).join(" · ")
@@ -54,22 +58,20 @@ export function Night() {
   const routine = plan ? moving.filter((g) => statusOf(g, plan, state) === "routine") : []
 
   return (
-    <div className="ob" lang="en">
-      <header className="ob-bar">
-        <Link href="/overbooked" className="ob-mark">
-          Overbooked
-        </Link>
-        <nav aria-label="Overbooked" className="ob-bar-links">
+    <Frame
+      links={
+        <>
           <a href="#rules" className="ob-link ob-only-small">Rules</a>
           <Link href="/overbooked/decisions" className="ob-link">Design decisions</Link>
-          <Link href="/" className="ob-link">Portfolio</Link>
-        </nav>
-        <button type="button" className="ob-btn" disabled={!canUndo} onClick={() => dispatch({ type: "undo" })}>
+        </>
+      }
+      action={
+        <Button variant="secondary" disabled={!canUndo} onClick={() => dispatch({ type: "undo" })}>
           <Undo2 aria-hidden="true" /> Undo
           <span className="sr-only">{state.past.at(-1) ? ` ${state.past.at(-1)!.label}` : ""}</span>
-        </button>
-      </header>
-
+        </Button>
+      }
+    >
       <main id="main-content" className="ob-main">
         <div className="ob-work">
           <div className="ob-head">
@@ -111,7 +113,7 @@ export function Night() {
           </p>
         </aside>
       </main>
-    </div>
+    </Frame>
   )
 }
 
@@ -121,13 +123,14 @@ function order(g: Guest, plan: Plan, s: State) {
 }
 
 function AgentAction({ state, plan, routine, dispatch }: { state: State; plan: Plan | null; routine: Guest[]; dispatch: (a: Action) => void }) {
+  const [confirming, setConfirming] = useState(false)
   if (state.sent)
     return (
       <div className="ob-actions">
-        <button type="button" className="ob-btn ob-btn-main" onClick={() => dispatch({ type: "restart" })}>
+        <Button onClick={() => dispatch({ type: "restart" })}>
           <RotateCcw aria-hidden="true" /> Start the night again
-        </button>
-        <Link href="/overbooked/decisions" className="ob-btn">Read the design decisions</Link>
+        </Button>
+        <Link href="/overbooked/decisions" className="dsx-btn dsx-btn--md dsx-btn--secondary">Read the design decisions</Link>
       </div>
     )
   if (!plan) {
@@ -137,9 +140,9 @@ function AgentAction({ state, plan, routine, dispatch }: { state: State; plan: P
         <p className="ob-small">{ways.length ? "Any one of these would work:" : "Undo your last change to go back to a plan that works."}</p>
         <div className="ob-actions">
           {ways.map((w) => (
-            <button key={w.label} type="button" className="ob-btn" onClick={() => dispatch({ type: "wayOut", way: w })}>
+            <Button key={w.label} variant="secondary" onClick={() => dispatch({ type: "wayOut", way: w })}>
               {w.label} <span className="ob-muted">€{w.cost}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -148,17 +151,26 @@ function AgentAction({ state, plan, routine, dispatch }: { state: State; plan: P
   if (Object.keys(state.held).length === TO_MOVE)
     return (
       <div className="ob-actions">
-        <button type="button" className="ob-btn ob-btn-main" onClick={() => dispatch({ type: "send" })}>
+        <Button onClick={() => setConfirming(true)}>
           <Send aria-hidden="true" /> Send {TO_MOVE} messages
-        </button>
+        </Button>
+        <ConfirmDialog
+          open={confirming}
+          title={`Send ${TO_MOVE} messages?`}
+          message="Guests will know they are changing hotel. This is the only step you can't undo."
+          confirmLabel="Send messages"
+          cancelLabel="Not yet"
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => dispatch({ type: "send" })}
+        />
       </div>
     )
   if (!routine.length || state.asking.length) return null
   return (
     <div className="ob-actions">
-      <button type="button" className="ob-btn ob-btn-main" onClick={() => dispatch({ type: "approve", guests: routine.map((g) => g.id) })}>
+      <Button onClick={() => dispatch({ type: "approve", guests: routine.map((g) => g.id) })}>
         Approve {plural(routine.length, "routine move")}
-      </button>
+      </Button>
       <span className="ob-small">The others need your eye first.</span>
     </div>
   )
@@ -284,16 +296,19 @@ function Move({ guest: g, plan, state, open, onToggle, dispatch }: { guest: Gues
             <strong>
               <ArrowRight aria-hidden="true" /> {hotel.name}
             </strong>
-            <span>
-              {status === "check" ? why : status === "held" ? "Room held" : status === "asking" ? "Asking the hotel" : "Routine"} · €{cost.total}
+            <span className="ob-move-state">
+              <Badge tone={TONE[status]} dot>
+                {status === "check" ? why : status === "held" ? "Room held" : status === "asking" ? "Asking the hotel" : "Routine"}
+              </Badge>
+              €{cost.total}
             </span>
           </span>
           <ChevronDown className="ob-chevron" aria-hidden="true" />
         </button>
         {status === "routine" && !open && (
-          <button type="button" className="ob-btn" onClick={approve} disabled={state.asking.length > 0}>
+          <Button variant="secondary" onClick={approve} disabled={state.asking.length > 0}>
             Approve<span className="sr-only"> {g.name}</span>
-          </button>
+          </Button>
         )}
       </div>
 
@@ -324,9 +339,9 @@ function Move({ guest: g, plan, state, open, onToggle, dispatch }: { guest: Gues
 
           {waiting && (
             <>
-              <button type="button" className="ob-btn ob-btn-main" onClick={approve} disabled={state.asking.length > 0}>
+              <Button onClick={approve} disabled={state.asking.length > 0}>
                 Approve {mate ? `with ${mate.name}` : "this move"}
-              </button>
+              </Button>
               <Alternatives guest={g} plan={plan} state={state} dispatch={dispatch} />
             </>
           )}
@@ -393,10 +408,9 @@ function RulesPanel({ state, dispatch, disabled }: { state: State; dispatch: (a:
         </label>
         <Choice label="Furthest hotel" name="minutes" value={rules.maxMinutes} options={[10, 15, 25]} format={(n) => `${n} min`} onChange={(n) => dispatch({ type: "rules", rules: { maxMinutes: n }, label: `Limited hotels to ${n} minutes away` })} />
         {toggles.map((t) => (
-          <label key={t.key} className="ob-toggle">
-            <span>{t.label}</span>
-            <input type="checkbox" role="switch" checked={rules[t.key]} onChange={(e) => dispatch({ type: "rules", rules: { [t.key]: e.target.checked }, label: `Turned ${e.target.checked ? "on" : "off"}: ${t.label.toLowerCase()}` })} />
-          </label>
+          <div key={t.key} className="ob-toggle">
+            <Switch label={t.label} checked={rules[t.key]} onChange={(on) => dispatch({ type: "rules", rules: { [t.key]: on }, label: `Turned ${on ? "on" : "off"}: ${t.label.toLowerCase()}` })} />
+          </div>
         ))}
         <Choice label="Call a move routine up to" name="limit" value={rules.lowRiskLimit} options={[0, 165, 200]} format={(n) => (n ? `€${n}` : "Never")} onChange={(n) => dispatch({ type: "rules", rules: { lowRiskLimit: n }, label: n ? `Moves up to €${n} count as routine` : "Asked to check every move" })} />
       </fieldset>
