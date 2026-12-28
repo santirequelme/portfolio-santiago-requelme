@@ -11,7 +11,7 @@
     "tokens:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-tokens.mjs",
     "tokens:audit": "tsx scripts/audit-tokens.ts",
     "specs:validate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-specs.mjs",
-    "test": "tsx --test tests/registry.test.ts tests/registry-routes.test.ts tests/audit.test.ts"
+    "test": "tsx --test tests/registry.test.ts tests/registry-routes.test.ts tests/audit.test.ts tests/overbooked.test.ts"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.3.1",

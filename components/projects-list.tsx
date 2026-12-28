@@ -47,6 +47,12 @@ export function ProjectsList() {
   // The first FEATURED are always shown; the rest open with "View more".
   const projects = [
     {
+      title: t("projects.overbooked.title"),
+      description: t("projects.overbooked.description"),
+      image: "/images/overbooked.webp",
+      url: "/overbooked",
+    },
+    {
       title: t("projects.legacy.title"),
       description: t("projects.legacy.description"),
       image: "/images/legacy-platform.svg",
