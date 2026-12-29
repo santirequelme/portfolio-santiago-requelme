@@ -5,6 +5,8 @@ export interface CaseStudyContent {
   summary: string
   meta: { label: string; value: string }[]
   challenge: { title: string; body: string }
+  /** Text beside the video. Needs `video` on the case study. */
+  video?: { title: string; body: string }
   built: { title: string; items: { title: string; body: string }[] }
   decisions: { title: string; items: { title: string; body: string; demo?: DemoId }[] }
   outcome: { title: string; body: string }
@@ -18,6 +20,7 @@ export interface CaseStudy {
   stack: string[]
   /** Live product, shown as a link in the case study header. */
   liveUrl?: string
+  video?: { src: string; poster: string }
   content: Record<Lang, CaseStudyContent>
 }
 
@@ -176,6 +179,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     cover: "/images/wellbeinn-app.jpg",
     stack: ["Figma", "Design system", "Design tokens", "HTML/CSS/JS prototypes", "GSAP", "Claude Code"],
     liveUrl: "https://play.google.com/store/apps/details?id=com.wellbeinn.app",
+    video: { src: "/videos/wellbeinn-launch.mp4", poster: "/images/wellbeinn-launch-poster.webp" },
     content: {
       en: {
         title: "Wellbeinn Mate App",
@@ -189,6 +193,10 @@ export const CASE_STUDIES: CaseStudy[] = [
         challenge: {
           title: "The challenge",
           body: "A wearable measures a lot: sleep stages, recovery, stress, steps, calories, heart data. Most people don't want charts, they want to know two things when they open the app: how am I today, and what should I do about it? The product had to turn a stream of numbers into something you understand in a few seconds, without hiding the detail from people who want it.",
+        },
+        video: {
+          title: "The product in daily life",
+          body: "Wellbeinn's launch video, in Spanish. It follows the band through training, rest and sleep, and shows MATE turning that data into advice.",
         },
         built: {
           title: "What I designed",
@@ -253,6 +261,10 @@ export const CASE_STUDIES: CaseStudy[] = [
         challenge: {
           title: "El desafío",
           body: "Un wearable mide muchísimo: fases de sueño, recuperación, estrés, pasos, calorías, datos del corazón. La mayoría de la gente no quiere gráficos; al abrir la app quiere saber dos cosas: cómo estoy hoy y qué debería hacer. El producto tenía que convertir un flujo de números en algo que se entiende en segundos, sin esconderle el detalle a quien lo quiere.",
+        },
+        video: {
+          title: "El producto en el día a día",
+          body: "Video de lanzamiento de Wellbeinn. Sigue a la banda en el entrenamiento, el descanso y el sueño, y muestra a MATE convirtiendo esos datos en consejos.",
         },
         built: {
           title: "Qué diseñé",
