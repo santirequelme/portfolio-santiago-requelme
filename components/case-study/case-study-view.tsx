@@ -83,6 +83,27 @@ export function CaseStudyView({ slug }: { slug: string }) {
         <Reveal as="p" index={2} className="text-base md:text-lg text-muted-foreground leading-relaxed">{c.challenge.body}</Reveal>
       </section>
 
+      {study.video && c.video && (
+        <section className="mt-20">
+          <div className="grid gap-6 md:grid-cols-[1fr_2fr]">
+            <FocusText text={c.video.title} className="font-display text-2xl md:text-3xl font-bold" />
+            <Reveal as="p" index={2} className="text-base md:text-lg text-muted-foreground leading-relaxed">{c.video.body}</Reveal>
+          </div>
+          {/* Nothing downloads until someone presses play. */}
+          <video
+            src={study.video.src}
+            poster={study.video.poster}
+            width={1280}
+            height={720}
+            controls
+            playsInline
+            preload="none"
+            aria-label={c.video.title}
+            className="mt-8 aspect-video h-auto w-full rounded-card border border-border bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          />
+        </section>
+      )}
+
       <section className="mt-20">
         <FocusText text={c.built.title} className="font-display text-2xl md:text-3xl font-bold" />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
