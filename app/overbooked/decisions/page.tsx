@@ -53,6 +53,20 @@ export default function DecisionsPage() {
           finds them beds. You stay responsible.
         </p>
         <Link href="/overbooked" className="dsx-btn dsx-btn--md dsx-btn--primary">Open the app</Link>
+        <section id="video" className="ob-video">
+          <h2>See it in 40 seconds</h2>
+          <p>No time to try it? This is the real app: a plan, a hotel that stops answering, and a person who decides. It has no sound.</p>
+          <video
+            src="/videos/overbooked-demo.mp4"
+            poster="/images/overbooked-demo-poster.webp"
+            width={1080}
+            height={1350}
+            controls
+            playsInline
+            preload="none"
+            aria-label="Overbooked in 40 seconds, no sound"
+          />
+        </section>
         {DECISIONS.map((d) => (
           <section key={d.title}>
             <h2>{d.title}</h2>

@@ -62,6 +62,7 @@ export function Night() {
       links={
         <>
           <a href="#rules" className="ob-link ob-only-small">Rules</a>
+          <Link href="/overbooked/decisions#video" className="ob-link">Video</Link>
           <Link href="/overbooked/decisions" className="ob-link">Design decisions</Link>
         </>
       }
