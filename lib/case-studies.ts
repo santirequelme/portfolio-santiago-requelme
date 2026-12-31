@@ -8,6 +8,8 @@ export interface CaseStudyContent {
   /** Text beside the video. Needs `video` on the case study. */
   video?: { title: string; body: string }
   built: { title: string; items: { title: string; body: string }[] }
+  /** Shows the MATE chat demo with this text beside it. */
+  mate?: { title: string; body: string }
   decisions: { title: string; items: { title: string; body: string; demo?: DemoId }[] }
   outcome: { title: string; body: string }
 }
@@ -223,6 +225,10 @@ export const CASE_STUDIES: CaseStudy[] = [
             },
           ],
         },
+        mate: {
+          title: "Talk to MATE",
+          body: "Ask MATE a question. It answers with your data, shows the number behind it and ends with something you can do today.",
+        },
         decisions: {
           title: "Key decisions",
           items: [
@@ -290,6 +296,10 @@ export const CASE_STUDIES: CaseStudy[] = [
               body: "Tokens, tipografía, componentes, estados y patrones de interacción compartidos por la app, la web y la landing de la Wellbeinn Band.",
             },
           ],
+        },
+        mate: {
+          title: "Habla con MATE",
+          body: "Hazle una pregunta a MATE. Responde con tus datos, muestra el número que hay detrás y termina con algo que puedes hacer hoy.",
         },
         decisions: {
           title: "Decisiones clave",

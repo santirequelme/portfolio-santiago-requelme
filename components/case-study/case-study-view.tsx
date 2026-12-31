@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies"
 import { CaseStudyDemo } from "./demos"
+import { MateDemo } from "./mate-demo"
 import { EmailButton } from "@/components/email-button"
 import { FocusText, Reveal } from "@/components/motion/reveal"
 import { buttonClass, chipClass } from "@/lib/ui"
@@ -115,6 +116,12 @@ export function CaseStudyView({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
+
+      {c.mate && (
+        <section className="mt-20">
+          <MateDemo lang={language} {...c.mate} />
+        </section>
+      )}
 
       <section className="mt-20">
         <FocusText text={c.decisions.title} className="font-display text-2xl md:text-3xl font-bold" />

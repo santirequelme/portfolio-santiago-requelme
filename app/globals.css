@@ -1076,3 +1076,62 @@ body:has(:is(a, button):hover) .tech-coord {
     display: none;
   }
 }
+
+/* MATE chat demo (Wellbeinn case study) */
+.mate-in {
+  animation: mate-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mate-fill {
+  transform-origin: left;
+  animation: mate-fill 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.mate-typing {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 13px 12px;
+  border-radius: 16px 16px 16px 6px;
+  background: rgb(255 255 255 / 0.07);
+}
+.mate-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #aeb9c2;
+  animation: mate-typing 1.2s infinite;
+}
+.mate-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.mate-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes mate-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes mate-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mate-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.5;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mate-in,
+  .mate-fill,
+  .mate-typing i {
+    animation: none;
+  }
+}
